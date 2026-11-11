@@ -48,8 +48,9 @@ export function CircuitProfile({
       : null
 
   return (
-    <Panel frosted className={styles.panel}>
+    <Panel frosted expandable className={styles.panel}>
       <PanelHeader
+        expandable
         label="TRK_PROFILE"
         sub={circuit ? prettifyCircuit(circuit.circuit_id).toUpperCase() : undefined}
         meta={
@@ -63,7 +64,7 @@ export function CircuitProfile({
               <path
                 d={trackPath}
                 fill="none"
-                stroke="#4A4744"
+                stroke="#3d3d42"
                 strokeWidth="9"
                 strokeLinejoin="round"
                 strokeLinecap="round"

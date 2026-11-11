@@ -33,6 +33,12 @@
   gap: 12px;
 }
 
+.expand {
+  display: inline-flex;
+  color: var(--expand-icon, var(--text-ghost));
+  transition: color 0.15s ease;
+}
+
 .chevron {
   display: inline-flex;
   color: var(--text-faint);
@@ -44,7 +50,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .chevron {
+  .expand {
+  display: inline-flex;
+  color: var(--expand-icon, var(--text-ghost));
+  transition: color 0.15s ease;
+}
+
+.chevron {
     transition: none;
   }
 }

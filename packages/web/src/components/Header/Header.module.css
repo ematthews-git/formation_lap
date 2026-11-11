@@ -22,7 +22,7 @@
   z-index: 1;
   max-width: var(--maxw);
   margin: 0 auto;
-  padding: 26px 32px 24px;
+  padding: 26px var(--gutter) 24px;
   /* Grid so the title + countdown share a baseline (same row) while the round
      line and meta line span full width. Row spacing stays on the child margins
      below; the mobile block re-orders these areas. */

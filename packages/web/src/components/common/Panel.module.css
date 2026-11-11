@@ -15,3 +15,18 @@
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
 }
+
+/* Rounded, with overflow clipped so header/cell backgrounds follow the corners.
+   On hover the edge brightens and the header's expand icon lights up (via the
+   inherited --expand-icon). */
+.expandable {
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.expandable:hover {
+  border-color: var(--border-hover);
+  --expand-icon: var(--text-bright);
+}

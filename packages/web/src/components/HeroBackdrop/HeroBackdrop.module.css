@@ -45,15 +45,15 @@
   pointer-events: none;
   background: linear-gradient(
       to right,
-      rgba(22, 21, 20, 0.62) 0%,
-      rgba(22, 21, 20, 0.34) 44%,
-      rgba(22, 21, 20, 0.08) 78%,
+      rgba(0, 0, 0, 0.62) 0%,
+      rgba(0, 0, 0, 0.34) 44%,
+      rgba(0, 0, 0, 0.08) 78%,
       transparent 100%
     ),
     linear-gradient(
       to top,
-      rgba(22, 21, 20, 0.86) 0%,
-      rgba(22, 21, 20, 0.4) 30%,
+      rgba(0, 0, 0, 0.86) 0%,
+      rgba(0, 0, 0, 0.4) 30%,
       transparent 60%
     );
 }

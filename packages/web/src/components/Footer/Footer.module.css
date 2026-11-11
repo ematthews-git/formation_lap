@@ -9,7 +9,7 @@
 .inner {
   max-width: var(--maxw);
   margin: 0 auto;
-  padding: 26px 32px 30px;
+  padding: 26px var(--gutter) 30px;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -52,7 +52,7 @@
   letter-spacing: 0.14em;
   color: var(--text-ghost);
   padding-left: 11px;
-  border-left: 1px solid #403d38;
+  border-left: 1px solid var(--border-strong);
 }
 
 .link {

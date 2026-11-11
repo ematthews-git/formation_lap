@@ -181,9 +181,10 @@ export function StrategyEngine({
   }
 
   return (
-    <Panel strong>
+    <Panel strong expandable>
       <PanelHeader
         accent
+        expandable
         label="STRATEGY_ENGINE"
         sub={prettifyCircuit(weekend.circuit_id).toUpperCase()}
         meta={headerMeta}
@@ -509,5 +510,5 @@ function Gauge({ label, value }: { label: string; value: number | null }) {
 /** Traffic-light scale for a 0–100 rating: green (low) → amber → red (high). */
 function scaleColor(value: number): string {
   const hue = 120 * (1 - Math.max(0, Math.min(100, value)) / 100)
-  return `hsl(${Math.round(hue)}, 50%, 48%)`
+  return `hsl(${Math.round(hue)}, 68%, 50%)`
 }

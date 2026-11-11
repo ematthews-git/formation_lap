@@ -27,6 +27,7 @@ export function WeatherStrip({ weather, weatherLoading, weatherError, raceStats 
       sub="RACE_WINDOW"
       meta={race ? race.condition.toUpperCase() : undefined}
       frosted
+      expandable
       className={styles.panel}
     >
       {weatherLoading && !hasAny ? (

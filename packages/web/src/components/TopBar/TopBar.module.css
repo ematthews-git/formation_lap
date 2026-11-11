@@ -7,7 +7,7 @@
 .inner {
   max-width: var(--maxw);
   margin: 0 auto;
-  padding: 10px 32px;
+  padding: 10px var(--gutter);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -42,7 +42,7 @@
   letter-spacing: 0.14em;
   color: var(--text-ghost);
   padding-left: 11px;
-  border-left: 1px solid #403d38;
+  border-left: 1px solid var(--border-strong);
 }
 
 .lookahead {
@@ -50,7 +50,7 @@
   align-items: center;
   gap: 9px;
   padding-left: 11px;
-  border-left: 1px solid #403d38;
+  border-left: 1px solid var(--border-strong);
   flex-wrap: wrap;
 }
 

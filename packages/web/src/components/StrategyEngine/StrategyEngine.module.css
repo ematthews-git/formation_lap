@@ -52,6 +52,7 @@
   height: 38px;
   flex: none;
   border: 2px solid;
+  border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -252,7 +253,7 @@
 
 .incidentBar {
   height: 3px;
-  background: #2a2724;
+  background: var(--border-strong);
   width: 100%;
 }
 
@@ -299,6 +300,8 @@
   gap: 1px;
   background: var(--border-soft);
   border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
 }
 
 .gauge {
@@ -372,6 +375,8 @@
 .sourceToggle {
   display: flex;
   border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
 }
 
 .sourceBtn {

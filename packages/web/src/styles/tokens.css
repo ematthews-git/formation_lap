@@ -1,50 +1,53 @@
 /*
- * Design tokens — extracted verbatim from the approved mockup
- * (packages/web/mockup.reference.html). Every colour/font here maps 1:1 to a
- * value used in that design. Components consume these via var(--token); avoid
- * hard-coding hex values in component CSS.
+ * Design tokens. Originally extracted from the approved mockup
+ * (packages/web/mockup.reference.html); since retuned to a pure-black theme with
+ * neutral greys and punchier data colours. Components consume these via
+ * var(--token); avoid hard-coding hex values in component CSS.
  */
 :root {
   /* ---- Surfaces ---- */
-  --bg: #161514;
-  --bg-header-top: #201f1e;
-  --panel: #1e1d1c;
-  --panel-raised: #242322;
-  --panel-header: #2a2928;
-  --panel-header-accent: #2c2b29;
+  --bg: #000000;
+  --bg-header-top: #070708;
+  --panel: #0a0a0b;
+  --panel-raised: #111113;
+  --panel-header: #0e0e10;
+  --panel-header-accent: #111113;
 
   /* ---- Borders ---- */
-  --border: #3c3a36;
-  --border-strong: #46433e;
-  --border-soft: #322f2b;
-  --border-hair: #2a2724;
-  --border-header: #36332f;
+  --border: #232326;
+  --border-strong: #2e2e32;
+  --border-soft: #1b1b1e;
+  --border-hair: #18181b;
+  --border-header: #1f1f22;
+  /* Panel edge on hover — the cue that a panel can be opened. */
+  --border-hover: #46464c;
 
   /* ---- Text ---- */
-  --text-bright: #f4f2ef;
-  --text-num: #f1eeeb;
-  --text: #e6e3e0;
-  --text-dim: #bbb7b3;
-  --text-muted: #a6a29e;
-  --text-faint: #8c8884;
-  --text-fainter: #827e7a;
-  --text-ghost: #6c6864;
-  --text-rule: #5c5854;
+  --text-bright: #f5f5f6;
+  --text-num: #f1f1f2;
+  --text: #e3e3e5;
+  --text-dim: #b6b6ba;
+  --text-muted: #a1a1a6;
+  --text-faint: #8a8a90;
+  --text-fainter: #7e7e84;
+  --text-ghost: #68686e;
+  --text-rule: #57575c;
 
   /* ---- Accents ---- */
-  --accent: #c13a40; /* primary red */
-  --accent-hot: #d6555a; /* countdown seconds, highlights */
-  --gold: #cba552; /* medium compound / safety-car / "REC" tag */
-  --gold-dim: #8a7b45;
-  --soft: #c95852; /* soft compound */
-  --hard: #dad7d2; /* hard compound */
-  --rain: #6f8ba6; /* rain probability blue */
-  --live: #7e9b82; /* "FEED_LIVE" green */
+  /* Punchier than the original mockup so data reads clearly against black. */
+  --accent: #e8323d; /* primary red */
+  --accent-hot: #ff4d57; /* countdown seconds, highlights */
+  --gold: #f5bf38; /* medium compound / safety-car / "REC" tag */
+  --gold-dim: #a07e2a;
+  --soft: #f2414e; /* soft compound */
+  --hard: #ededef; /* hard compound */
+  --rain: #3f95f0; /* rain probability blue */
+  --live: #3cc47a; /* "FEED_LIVE" green */
 
   /* ---- Compound stint fills (timeline bars) ---- */
-  --stint-soft-bg: #2c211f;
-  --stint-medium-bg: #2a2519;
-  --stint-hard-bg: #262420;
+  --stint-soft-bg: #241013;
+  --stint-medium-bg: #231c0e;
+  --stint-hard-bg: #1a1a1d;
 
   /* ---- Team colours (driver rows / history dots) ---- */
   --team-mclaren: #e07f2a;
@@ -65,13 +68,18 @@
   --font-display: 'Saira Condensed', 'IBM Plex Sans', sans-serif;
 
   /* ---- Frosted glass (panels layered over the hero photo) ---- */
-  --glass-bg: rgba(30, 29, 28, 0.3);
-  /* Hover lift for frosted tiles — a lighter frost, still translucent. */
-  --glass-bg-raised: rgba(74, 71, 66, 0.2);
-  --glass-border: rgba(232, 229, 224, 0.14);
-  --glass-blur: blur(28px) saturate(1.25);
+  --glass-bg: rgba(10, 10, 11, 0.6);
+  /* Hover tint for cells inside a panel — a faint lift, still translucent. */
+  --glass-bg-raised: rgba(255, 255, 255, 0.04);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-blur: blur(28px) saturate(1.1);
+
+  /* ---- Shape ---- */
+  --radius: 10px; /* panels */
+  --radius-sm: 5px; /* controls and chips inside panels */
 
   /* ---- Layout ---- */
-  --maxw: 1340px;
+  --maxw: 1640px;
+  --gutter: 24px;
   --gap: 22px;
 }

@@ -15,6 +15,8 @@ interface Props {
   defaultOpen?: boolean
   /** Frosted-glass surface — for panels layered over the hero photo. */
   frosted?: boolean
+  /** Rounded, hover-highlighted panel with an expand icon (desktop only; mobile keeps the chevron). */
+  expandable?: boolean
   className?: string
   children: ReactNode
 }
@@ -31,6 +33,7 @@ export function CollapsiblePanel({
   meta,
   defaultOpen = false,
   frosted,
+  expandable,
   className,
   children,
 }: Props) {
@@ -39,15 +42,15 @@ export function CollapsiblePanel({
 
   if (!isMobile) {
     return (
-      <Panel frosted={frosted} className={className}>
-        <PanelHeader label={label} sub={sub} meta={meta} />
+      <Panel frosted={frosted} expandable={expandable} className={className}>
+        <PanelHeader label={label} sub={sub} meta={meta} expandable={expandable} />
         {children}
       </Panel>
     )
   }
 
   return (
-    <Panel frosted={frosted} className={className}>
+    <Panel frosted={frosted} expandable={expandable} className={className}>
       <PanelHeader
         label={label}
         sub={sub}

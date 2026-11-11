@@ -7,17 +7,23 @@ interface PanelProps {
   strong?: boolean
   /** Frosted-glass surface — for panels layered over the hero photo. */
   frosted?: boolean
+  /**
+   * Rounded panel whose edge brightens on hover — the cue that it opens into a
+   * detail view (click-to-expand isn't wired up yet). Pair with
+   * `<PanelHeader expandable>` for the expand icon.
+   */
+  expandable?: boolean
   className?: string
   style?: CSSProperties
 }
 
 /** Bordered dark surface — the base card used across every briefing section. */
-export function Panel({ children, strong, frosted, className, style }: PanelProps) {
+export function Panel({ children, strong, frosted, expandable, className, style }: PanelProps) {
   return (
     <div
       className={`${styles.panel} ${strong ? styles.strong : ''} ${
         frosted ? styles.frosted : ''
-      } ${className ?? ''}`}
+      } ${expandable ? styles.expandable : ''} ${className ?? ''}`}
       style={style}
     >
       {children}
