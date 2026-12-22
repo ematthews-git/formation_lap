@@ -3,8 +3,7 @@ import { api } from './client'
 import type {
   Circuit,
   CircuitRaceStats,
-  CircuitStats,
-  Driver,
+  GridDriver,
   LapRecord,
   RaceResult,
   RaceTrace,
@@ -37,7 +36,7 @@ export function useCircuit(circuitId: string | undefined) {
 export function useDrivers(season: number) {
   return useQuery({
     queryKey: ['drivers', season],
-    queryFn: () => api.get<Driver[]>(`/drivers/?season=${season}`),
+    queryFn: () => api.get<GridDriver[]>(`/drivers/?season=${season}`),
   })
 }
 
@@ -53,21 +52,6 @@ export function useRaceResults(season: number) {
   return useQuery({
     queryKey: ['race-results', season],
     queryFn: () => api.get<RaceResult[]>(`/race-results/?season=${season}`),
-  })
-}
-
-export function useCircuitStats(
-  circuitId: string | undefined,
-  season: number,
-) {
-  return useQuery({
-    queryKey: ['circuit-stats', circuitId, season],
-    enabled: !!circuitId,
-    // 404 (no stats yet) → null, an expected empty state.
-    queryFn: () =>
-      api.getOptional<CircuitStats>(
-        `/circuits/${circuitId}/stats?season=${season}`,
-      ),
   })
 }
 

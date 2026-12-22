@@ -19,6 +19,7 @@ export interface Circuit {
   fastf1_location: string
   lat: number
   lon: number
+  timezone: string // IANA zone, e.g. "Europe/London"
   track_outline: string | null
 }
 
@@ -30,9 +31,10 @@ export interface RaceWeekend {
   event_name: string
   race_date: string // ISO date (YYYY-MM-DD)
   is_sprint: boolean
-  soft_compound: string
-  medium_compound: string
-  hard_compound: string
+  // null for a past season with no Pirelli nomination on file
+  soft_compound: string | null
+  medium_compound: string | null
+  hard_compound: string | null
 }
 
 export interface SessionFinisher {
@@ -40,9 +42,13 @@ export interface SessionFinisher {
   driver_id: string
 }
 
+/** What a session is, whatever FastF1 names it that season. */
+export type SessionKind = 'fp1' | 'fp2' | 'fp3' | 'sprint_quali' | 'sprint' | 'quali' | 'race'
+
 export interface Session {
   id: number | null
   race_weekend_id: number
+  kind: SessionKind
   session_order: number
   name: string
   start_time: string // ISO datetime (UTC)
@@ -50,42 +56,44 @@ export interface Session {
   top_finishers: SessionFinisher[]
 }
 
-export interface Driver {
-  id: number | null
-  driver_id: string
+/** A driver on a season's grid, with the seat they hold. */
+export interface GridDriver {
+  driver_id: string // Jolpica's driverId, e.g. "max_verstappen"
+  given_name: string
+  family_name: string
   full_name: string
-  nationality: string
-  team: string
+  code: string | null
+  nationality: string | null
+  team_id: string // lineage key, e.g. "racing_bulls"; see teamColor
+  team: string // the team's name that season
   season: number
 }
 
 export interface Standing {
-  id: number | null
+  race_weekend_id: number
   season: number
   after_round: number
   type: 'driver' | 'constructor'
   position: number
-  name: string
+  name: string // driver's full name, or the team's name that season
   points: number
+  driver_id: string | null // drivers' championship
+  team_id: string | null // constructors' championship
 }
 
 export interface RaceResult {
   id: number | null
+  race_weekend_id: number
   circuit_id: string
   season: number
   round_number: number
   position: number
   driver_id: string
-  team: string
-}
-
-export interface CircuitStats {
-  id: number | null
-  circuit_id: string
-  season: number
-  sc_probability: number
-  red_flag_probability: number
-  updated_at: string | null
+  given_name: string
+  family_name: string
+  code: string | null
+  team_id: string
+  team: string // the team's name that season
 }
 
 /** Empirical per-circuit race analytics over a trailing window (the JSONB `stats` blob).
@@ -141,16 +149,20 @@ export interface CircuitRaceStats {
 export interface LapRecord {
   id: number | null
   circuit_id: string
-  driver: string
+  driver_id: string
+  given_name: string
+  family_name: string
   year: number
   lap_time_seconds: number
 }
 
+/** A session with the forecast for its day (the circuit's local day). The forecast is
+ * daily, so same-day sessions carry the same numbers. */
 export interface WeatherForecast {
-  id: number | null
-  race_weekend_id: number
+  session_kind: SessionKind
   session_name: string
-  session_date: string
+  start_time: string // ISO datetime (UTC)
+  forecast_date: string
   condition: string
   temp_high_c: number
   temp_low_c: number
@@ -163,6 +175,8 @@ export interface RaceTraceDriver {
   code: string
   /** Team the driver raced for in THAT event — a period-correct snapshot. */
   team: string
+  /** That team's lineage key, added by the API; null if the name isn't on file. */
+  team_id: string | null
   second_car: boolean
   finish_pos: number
   classified: boolean
@@ -187,6 +201,7 @@ export interface RaceTraceBlob {
 
 export interface RaceTrace {
   id: number | null
+  race_weekend_id: number
   circuit_id: string
   season: number
   round_number: number
@@ -205,6 +220,8 @@ export interface StrategyStint {
 
 export interface StrategyWithStints {
   id: number | null
+  // The run (one generation of the weekend's strategies) this came from.
+  run_id: number
   race_weekend_id: number
   // "historical" (mined) or "sim" (simulated).
   source: string
@@ -216,11 +233,11 @@ export interface StrategyWithStints {
   // Sim only: field-plausibility share (0–1) and coarse tier. null for historical.
   plausibility: number | null
   tier: string | null
-  updated_at: string | null
+  generated_at: string
   stints: StrategyStint[]
 }
 
-/** Race-context numbers from a sim run (the JSONB `stats` blob). */
+/** Race-context numbers from a sim run (the JSONB `stats` blob). `id` is the run's. */
 export interface SimRaceStats {
   id: number | null
   race_weekend_id: number

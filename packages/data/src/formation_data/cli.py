@@ -10,6 +10,7 @@ from __future__ import annotations
 import logging
 import os
 import sys
+from datetime import date
 
 import httpx
 import typer
@@ -20,17 +21,11 @@ from sqlalchemy.engine import url as sa_url
 
 from formation_data import calendar_sync, db, orchestrator, repositories
 from formation_data.db import connection_scope
-from formation_data.jobs.post_race import (
-    lap_records as post_race_lap_records,
-    race_results,
-    standings,
-)
+from formation_data.jobs.post_race import race_results, standings
 from formation_data.jobs.post_session import session_results as post_session_results
 from formation_data.jobs.pre_race import sim_strategies, strategies, weather
 from formation_data.jobs.pre_season import (
     circuit_race_stats,
-    circuit_stats,
-    drivers,
     lap_records as pre_season_lap_records,
     race_overtakes,
     race_traces,
@@ -42,16 +37,17 @@ from formation_data.jobs.static import (
     circuits as static_circuits,
     drivers as static_drivers,
     race_weekends as static_weekends,
+    teams as static_teams,
 )
 from formation_data.sources import fastf1_client
 
 app = typer.Typer(help="Formation Lap data loader.")
 circuits_app = typer.Typer(help="Static circuit seed.")
-drivers_app = typer.Typer(help="Driver lineup per season.")
+teams_app = typer.Typer(help="Teams and their names and source keys per season.")
+drivers_app = typer.Typer(help="Each season's grid: drivers and their seats.")
 weekends_app = typer.Typer(help="Season calendar.")
 sessions_app = typer.Typer(help="Weekend session timetable.")
 lap_records_app = typer.Typer(help="All-time race lap records.")
-circuit_stats_app = typer.Typer(help="Per-circuit per-season stats.")
 circuit_race_stats_app = typer.Typer(help="Empirical per-circuit race analytics.")
 race_traces_app = typer.Typer(help="Lap-by-lap race traces (RACE_TRACE panel).")
 race_overtakes_app = typer.Typer(help="Classified on-track overtakes, per race.")
@@ -66,11 +62,11 @@ db_app = typer.Typer(help="Database schema management.")
 f1tv_app = typer.Typer(help="F1TV sign-in, which FastF1 needs to fetch F1 timing data.")
 
 app.add_typer(circuits_app, name="circuits")
+app.add_typer(teams_app, name="teams")
 app.add_typer(drivers_app, name="drivers")
 app.add_typer(weekends_app, name="weekends")
 app.add_typer(sessions_app, name="sessions")
 app.add_typer(lap_records_app, name="lap-records")
-app.add_typer(circuit_stats_app, name="circuit-stats")
 app.add_typer(circuit_race_stats_app, name="circuit-race-stats")
 app.add_typer(race_traces_app, name="race-traces")
 app.add_typer(race_overtakes_app, name="overtakes")
@@ -120,17 +116,18 @@ def circuits_trackmap(
         track_maps.run(conn, season=season, circuit_id=circuit)
 
 
+@teams_app.command("seed")
+def teams_seed() -> None:
+    """Load the teams seed: every team and what it was called each season."""
+    with connection_scope() as conn:
+        static_teams.run(conn)
+
+
 @drivers_app.command("seed")
 def drivers_seed(season: int = typer.Option(2026)) -> None:
-    """Hand-curated grid (v1). Use `refresh` to pull from Jolpica instead."""
+    """Load a season's announced grid. Needs that season's teams (`teams seed`)."""
     with connection_scope() as conn:
         static_drivers.run(conn, season=season)
-
-
-@drivers_app.command("refresh")
-def drivers_refresh(season: int = typer.Option(...)) -> None:
-    with connection_scope() as conn:
-        drivers.run(conn, season=season)
 
 
 _DRY_RUN_OPT = typer.Option(
@@ -145,7 +142,9 @@ def _echo_plan(plan: calendar_sync.CalendarPlan | None, *, dry_run: bool) -> Non
         typer.echo(line)
     if dry_run:
         typer.echo("(dry run — nothing written)")
-    elif plan.inserts:
+    elif plan.inserts and plan.season >= date.today().year:
+        # Past seasons are loaded for their history (results, traces); they don't need
+        # session timetables.
         typer.echo(
             f"New weekend(s) need their timetable: formation-data sessions refresh "
             f"--season {plan.season}"
@@ -185,12 +184,6 @@ def sessions_refresh(season: int = typer.Option(2026)) -> None:
 def lap_records_refresh() -> None:
     with connection_scope() as conn:
         pre_season_lap_records.run(conn)
-
-
-@circuit_stats_app.command("recompute")
-def circuit_stats_recompute(season: int = typer.Option(...)) -> None:
-    with connection_scope() as conn:
-        circuit_stats.run(conn, season=season)
 
 
 @circuit_race_stats_app.command("recompute")
@@ -308,7 +301,9 @@ def results_backfill(
     count: int = typer.Option(6, help="Number of seasons back from --start."),
     circuit: str | None = typer.Option(None, "--circuit", help="Single circuit_id; default all."),
 ) -> None:
-    """Backfill past race results (for the past-results archive)."""
+    """Load results for every stored weekend in those seasons (for the past-results archive).
+
+    Walks the stored calendar, so run `weekends refresh --season N` for each season first."""
     seasons = list(range(start, start - count, -1))
     circuit_ids = [circuit] if circuit else None
     with connection_scope() as conn:
@@ -322,9 +317,6 @@ def standings_refresh(
 ) -> None:
     with connection_scope() as conn:
         standings.run(conn, season=season, round_number=round)
-        # post_race.lap_records is also part of T+1, expose it via the orchestrator command;
-        # standings alone is a fine manual operation.
-        _ = post_race_lap_records  # silence unused
 
 
 @standings_app.command("backfill")
@@ -345,8 +337,7 @@ def session_results_save(
     session: str = typer.Option(
         ...,
         "--session",
-        help='FastF1 session name as stored in sessions.name, e.g. "Practice 1", '
-        '"Qualifying", "Sprint", "Race".',
+        help="Session kind: fp1, fp2, fp3, sprint_quali, sprint, quali or race.",
     ),
 ) -> None:
     """Fetch + save one session's classification from FastF1 (manual / backfill)."""
@@ -355,9 +346,9 @@ def session_results_save(
         if rw is None:
             typer.echo(f"No race weekend {season} R{round}.")
             raise typer.Exit(code=1)
-        sess = repositories.get_session_by_name(conn, rw.id, session)
+        sess = repositories.get_session_by_kind(conn, rw.id, session)
         if sess is None:
-            typer.echo(f"No session named {session!r} for {season} R{round}.")
+            typer.echo(f"No {session!r} session for {season} R{round}.")
             raise typer.Exit(code=1)
         post_session_results.run(conn, session_id=sess.id)
 
@@ -461,9 +452,75 @@ def derived_dump_laps(
 
 
 @db_app.command("upgrade")
-def db_upgrade() -> None:
-    """Apply the schema to DATABASE_URL (idempotent; safe on fresh or existing DBs)."""
-    db.upgrade()
+def db_upgrade(
+    to: str = typer.Option("head", "--to", help="Revision to upgrade to."),
+) -> None:
+    """Apply pending migrations to DATABASE_URL. Safe to re-run.
+
+    A database built before migrations is adopted first: brought to the baseline shape,
+    checked against it, and stamped. If it doesn't match, nothing changes and the
+    differences are listed."""
+    from formation_data import migrate
+
+    before, after = migrate.upgrade(to)
+    if before == after:
+        typer.echo(f"Database already at {after}.")
+    else:
+        typer.echo(f"Database upgraded: {before or 'empty'} -> {after}.")
+
+
+@db_app.command("downgrade")
+def db_downgrade(
+    to: str = typer.Option(..., "--to", help="Revision to step back to, or 'base' to drop every table."),
+) -> None:
+    """Step DATABASE_URL back to an earlier revision. Drops whatever later revisions added."""
+    from formation_data import migrate
+
+    before, after = migrate.downgrade(to)
+    typer.echo(f"Database downgraded: {before} -> {after or 'base'}.")
+
+
+@db_app.command("revision")
+def db_revision(
+    message: str = typer.Option(..., "-m", "--message", help="What the revision changes."),
+    empty: bool = typer.Option(
+        False, "--empty", help="Write an empty revision instead of autogenerating one."
+    ),
+) -> None:
+    """Write a migration for the changes in schema.py, compared against DATABASE_URL.
+
+    DATABASE_URL must be at the newest revision (run `db upgrade` first). Review the file
+    before committing: autogenerate writes a rename as a drop plus an add."""
+    from formation_data import migrate
+
+    path = migrate.revision(message, autogenerate=not empty)
+    typer.echo(f"Wrote {path}")
+
+
+@db_app.command("current")
+def db_current() -> None:
+    """Show which revision DATABASE_URL is at, and the newest one available."""
+    from formation_data import migrate
+
+    with connection_scope() as conn:
+        current = migrate.current_revision(conn)
+    head = migrate.head_revision()
+    state = "up to date" if current == head else "behind; run `formation-data db upgrade`"
+    typer.echo(f"Database at {current or 'none'}, newest is {head} ({state}).")
+
+
+@db_app.command("check")
+def db_check() -> None:
+    """Fail if schema.py has changes that no migration covers yet."""
+    from formation_data import migrate
+
+    diffs = migrate.check()
+    if diffs:
+        typer.echo("schema.py differs from the migrations. Run `formation-data db revision -m ...`:")
+        for d in diffs:
+            typer.echo(f"  {d}")
+        raise typer.Exit(code=1)
+    typer.echo("schema.py and the migrations agree.")
 
 
 # --- F1TV sign-in ---
@@ -530,6 +587,16 @@ def _explain(exc: BaseException) -> tuple[str, str] | None:
     """(title, what-to-do) for failures with a known cause, else None."""
     if isinstance(exc, f1tv.F1AccessError):
         return exc.summary, str(exc)
+    from formation_data.migrate import MigrationError
+
+    if isinstance(exc, MigrationError):
+        return "Database migration stopped", str(exc)
+    if isinstance(exc, repositories.RaceWeekendNotFound):
+        return "That race isn't in the stored calendar", str(exc)
+    if isinstance(exc, repositories.TeamNotFound):
+        return "A source named a team that isn't on file", str(exc)
+    if isinstance(exc, repositories.DriverNotFound):
+        return "A driver couldn't be identified", str(exc)
     if isinstance(exc, fastf1_client.SessionDataUnavailable):
         return "No FastF1 data for this session", str(exc)
     if isinstance(exc, RateLimitExceededError):
