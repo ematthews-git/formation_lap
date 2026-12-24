@@ -23,7 +23,8 @@ export function useCountUp(target: number | null | undefined): number | null {
     }
     const start = performance.now()
     const tick = (now: number) => {
-      const t = Math.min(1, (now - start) / DURATION_MS)
+      // A frame's timestamp can predate `start`, so clamp both ends.
+      const t = Math.min(1, Math.max(0, (now - start) / DURATION_MS))
       setValue(target * easeOutCubic(t))
       if (t < 1) frame.current = requestAnimationFrame(tick)
     }

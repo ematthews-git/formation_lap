@@ -38,6 +38,14 @@ body {
   }
 }
 
+/* How far the hero's track tile is open, 0 to 1. Registered as a number so it can be
+   transitioned: every part of the tile derives its geometry from this one value. */
+@property --track-open {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
 /* Display-number defaults: Saira Condensed, tabular figures. */
 .num {
   font-family: var(--font-display);

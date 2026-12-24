@@ -7,7 +7,7 @@ import styles from './HeroBackdrop.module.css'
  * circuit/weather row. The frosted-glass panels blur it through backdrop-filter.
  *
  * The photo tracks the featured race weekend — see `lib/hero.ts` for the
- * circuit_id → photo map (and per-photo header text tone).
+ * circuit_id → photo map.
  */
 export function HeroBackdrop({ circuitId }: { circuitId?: string }) {
   // The ≤750px stylesheet hides the backdrop, but a hidden <img> still

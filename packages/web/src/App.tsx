@@ -128,6 +128,7 @@ export default function App() {
         <Header
           weekend={featured}
           circuit={circuit.data}
+          lapRecord={lapRecord.data}
           totalRounds={totalRounds}
           raceStart={raceStart}
         />

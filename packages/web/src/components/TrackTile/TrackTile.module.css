@@ -1,0 +1,226 @@
+/*
+ * Geometry is a closed value (…0) and an open value (…1) per part, mixed by
+ * --track-open. Breakpoints only change those values, never the rules that use them.
+ */
+.tile {
+  --tile-h1: 490px;
+
+  --map-x0: 28px;
+  --map-y0: 24px;
+  --map-w0: calc(100% - 56px);
+  --map-h0: calc(var(--tile-h0) - 50px);
+
+  --map-x1: 28px;
+  --map-y1: 58px;
+  --map-w1: 46%;
+  --map-h1: 392px;
+
+  position: relative;
+  overflow: hidden;
+  width: calc(var(--tile-w0) + (100% - var(--tile-w0)) * var(--track-open));
+  height: calc(var(--tile-h0) + (var(--tile-h1) - var(--tile-h0)) * var(--track-open));
+  /* The same glass as the panels below, so the hero and the grid read as one set. */
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  transition: border-color 0.15s ease;
+}
+
+.tile:not(.open):hover {
+  border-color: var(--border-hover);
+}
+
+.tile:not(.open):has(.toggle:focus-visible) {
+  outline: 2px solid var(--text-bright);
+  outline-offset: 2px;
+}
+
+.map {
+  position: absolute;
+  left: calc(var(--map-x0) + (var(--map-x1) - var(--map-x0)) * var(--track-open));
+  top: calc(var(--map-y0) + (var(--map-y1) - var(--map-y0)) * var(--track-open));
+  width: calc(var(--map-w0) + (var(--map-w1) - var(--map-w0)) * var(--track-open));
+  height: calc(var(--map-h0) + (var(--map-h1) - var(--map-h0)) * var(--track-open));
+  display: flex;
+  align-items: center;
+}
+
+.svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Widths are in viewBox units, so they shrink as the map grows to hold a steady
+   weight on screen. */
+.tarmac,
+.line,
+.car {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.tarmac {
+  stroke: #3d3d42;
+  stroke-width: calc(12px - 3px * var(--track-open));
+}
+
+.line {
+  stroke: var(--text);
+  stroke-width: calc(3.2px - 1px * var(--track-open));
+}
+
+/* One lap in step with the tile: a short red run leaves the line as it starts to
+   open and is back there, out of sight, once it has. Closing runs it backwards. */
+.car {
+  stroke: var(--accent);
+  stroke-width: calc(6px - 1px * var(--track-open));
+  stroke-dasharray: 0.1px 1.1px;
+  stroke-dashoffset: calc(0.1px - 1.1px * var(--track-open));
+}
+
+.start {
+  r: calc(5.5px - 1px * var(--track-open));
+  fill: var(--accent);
+}
+
+/* ---- open only: these arrive in the second half of the move ---- */
+.heading,
+.details {
+  position: absolute;
+  opacity: calc((var(--track-open) - 0.55) / 0.45);
+}
+
+/* Out of reach while closed, but only once the fade-out has finished. */
+.tile:not(.open) :is(.heading, .details) {
+  visibility: hidden;
+  transition: visibility 0s var(--track-duration);
+}
+
+.heading {
+  left: 28px;
+  right: 64px;
+  top: 24px;
+  display: flex;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.length {
+  font-weight: 400;
+  color: var(--text-faint);
+}
+
+.details {
+  left: calc(46% + 64px);
+  right: 28px;
+  top: 74px;
+  bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.figures {
+  --figure-bg: rgba(255, 255, 255, 0.035);
+  --figure-blur: none;
+}
+
+.reserved {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  border-top: 1px solid var(--glass-border);
+}
+
+/* ---- toggle ---- */
+.toggle {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  background: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--text-ghost);
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.toggle svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: square;
+}
+
+.tile:not(.open) .toggle::after {
+  content: '';
+  position: absolute;
+  /* From the button's corner out to every edge of the tile (which clips it). */
+  inset: -6px -6px -100vh -100vw;
+}
+
+.tile:not(.open):hover .toggle,
+.toggle:hover,
+.toggle:focus-visible {
+  color: var(--text-bright);
+}
+
+.open .toggle:focus-visible {
+  outline: 2px solid var(--text-bright);
+}
+
+/* Stacked, the tile no longer covers the title, so its figures are still in view. */
+@media (max-width: 900px) {
+  .figures {
+    display: none;
+  }
+
+  .reserved {
+    border-top: none;
+  }
+}
+
+@media (max-width: 750px) {
+  .tile {
+    --tile-h1: 430px;
+    --map-x0: 20px;
+    --map-w0: calc(100% - 40px);
+    --map-x1: 16px;
+    --map-w1: calc(100% - 32px);
+    --map-h1: 240px;
+  }
+
+  .heading {
+    left: 16px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+
+  .length {
+    display: none;
+  }
+
+  .details {
+    left: 16px;
+    right: 16px;
+    top: 330px;
+    bottom: 12px;
+  }
+}

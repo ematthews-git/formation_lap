@@ -1,5 +1,8 @@
 /* Full-bleed grey band pinned to the top; content aligns to the page column. */
 .topBar {
+  /* Above the dimmed page while the track tile is open (see Header.module.css). */
+  position: relative;
+  z-index: 3;
   background: var(--panel-header);
   border-bottom: 1px solid var(--border-header);
 }
@@ -9,12 +12,12 @@
 .inner {
   max-width: var(--maxw);
   margin: 0 auto;
-  padding: 14px var(--gutter);
+  padding: 8px var(--gutter);
   display: grid;
   grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
   grid-template-areas: 'brand stats clock';
   align-items: center;
-  gap: 14px 24px;
+  gap: 10px 24px;
 }
 
 .brand {
@@ -66,7 +69,7 @@
   .brand {
     display: grid;
     grid-template-columns: auto 1fr;
-    gap: 7px 12px;
+    gap: 5px 12px;
   }
 
   .race {
@@ -88,8 +91,8 @@
 
 @media (max-width: 750px) {
   .inner {
-    padding: 12px;
-    gap: 12px;
+    padding: 10px 12px;
+    gap: 10px;
   }
 
   .brand {

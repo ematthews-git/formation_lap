@@ -1,35 +1,15 @@
+/* Sits under the circuit line and takes its colour. */
 .times {
   display: flex;
-  flex-direction: column;
-  gap: 3px;
-  align-items: flex-end;
-  font-family: var(--font-mono);
-}
-
-.timeRow {
-  display: flex;
   align-items: baseline;
-  gap: 10px;
-}
-
-.timeLabel {
-  font-size: 9.5px;
-  letter-spacing: 0.2em;
-  color: var(--text-fainter);
-}
-
-.timeValue {
-  font-size: 12.5px;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
   letter-spacing: 0.04em;
-  color: var(--text-muted);
-  font-variant-numeric: tabular-nums;
 }
 
-@media (max-width: 750px) {
-  /* No hero photo on phones (see HeroBackdrop) — match the header's always-
-     bright mobile text. */
-  .timeLabel,
-  .timeValue {
-    color: var(--text-bright);
-  }
+.label {
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
 }

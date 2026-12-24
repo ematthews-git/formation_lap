@@ -16,14 +16,10 @@ export function LightsOut({
 
   return (
     <div className={styles.times}>
-      <div className={styles.timeRow}>
-        <span className={styles.timeLabel}>LIGHTS OUT · CIRCUIT</span>
-        <span className={styles.timeValue}>{formatClock(target, timezone)}</span>
-      </div>
-      <div className={styles.timeRow}>
-        <span className={styles.timeLabel}>LIGHTS OUT · LOCAL</span>
-        <span className={styles.timeValue}>{formatClock(target)}</span>
-      </div>
+      <span className={styles.label}>LIGHTS OUT</span>
+      <span>{formatClock(target, timezone)} circuit</span>
+      <span>//</span>
+      <span>{formatClock(target)} local</span>
     </div>
   )
 }

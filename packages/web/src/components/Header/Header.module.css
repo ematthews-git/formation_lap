@@ -1,37 +1,95 @@
 .header {
   position: relative;
-  z-index: 1;
-  overflow: hidden;
+  /* Over the panels below, so .dim can cover them. */
+  z-index: 2;
   /* Transparent — the header sits over the hero photo with no frosted glass;
      only the circuit/weather panels below are frosted. */
   background: transparent;
 }
 
-.ghostTrack {
-  position: absolute;
-  right: -40px;
-  top: 56%;
-  transform: translateY(-50%);
-  opacity: 0.05;
-  pointer-events: none;
-  z-index: 0;
-}
-
+/* The title and the track tile share one grid cell: closed, the tile takes the right
+   of the row, matching the MET_FORECAST column below (.splitWide in App.module.css); opening, it sweeps left over the title as the title fades. */
 .inner {
-  position: relative;
-  z-index: 1;
+  --tile-w0: calc((100% - var(--gap)) / 2.85);
+  --tile-h0: 260px;
+  --track-open: 0;
+  --track-duration: 0.28s;
   max-width: var(--maxw);
   margin: 0 auto;
-  padding: 26px var(--gutter) 24px;
+  padding: 36px var(--gutter) 0;
+  display: grid;
+  transition: --track-open var(--track-duration) cubic-bezier(0.2, 0, 0, 1);
+}
+
+.trackOpen {
+  --track-open: 1;
+}
+
+.text,
+.track {
+  grid-area: 1 / 1;
+}
+
+.text {
+  align-self: start;
+  min-height: var(--tile-h0);
+  max-width: calc(100% - var(--tile-w0) - var(--gap));
+  display: flex;
+  flex-direction: column;
+  /* Title to the tile's top edge, figures to its foot. */
+  justify-content: space-between;
+  gap: 26px;
+  /* Holds the small text clear of busy photos. */
+  text-shadow: 0 0 12px rgba(0, 0, 0, 0.7);
+  /* Gone before the tile's edge reaches most titles. Applied to the parts, not here:
+     a faded ancestor would switch off the stat tiles' backdrop blur. */
+  --figure-fade: calc(1 - 3 * var(--track-open));
+}
+
+.heading {
+  opacity: var(--figure-fade);
+}
+
+/* Darkens everything but the open tile and the top bar. */
+.dim {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  opacity: calc(0.62 * var(--track-open));
+  pointer-events: none;
+}
+
+.trackOpen .dim {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* Click-through: this wrapper spans the row, over the title's text. */
+.track {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  pointer-events: none;
+}
+
+.track > * {
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inner {
+    transition: none;
+  }
 }
 
 .metaLine {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 40px;
-  margin-top: 14px;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 16px;
+  color: var(--text-bright);
 }
 
 .roundLine {
@@ -46,7 +104,7 @@
   font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: 0.22em;
-  color: var(--accent);
+  color: var(--text-bright);
   font-weight: 600;
 }
 
@@ -54,9 +112,7 @@
   font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: 0.18em;
-  /* Dark by default (bright photos); flipped to light on dark photos via the
-     .light modifier, keyed per photo in lib/hero.ts. */
-  color: #000;
+  color: var(--text-bright);
 }
 
 .sprint {
@@ -72,46 +128,53 @@
 .title {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(48px, 7vw, 92px);
+  /* Sized so "United States Grand Prix" stays on one line beside the tile. */
+  font-size: clamp(48px, 5.9vw, 92px);
   line-height: 0.84;
   letter-spacing: -0.005em;
   text-transform: uppercase;
+  text-wrap: balance;
   color: var(--text-bright);
 }
 
 .meta {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 6px 16px;
   font-family: var(--font-mono);
   font-size: 13px;
   letter-spacing: 0.04em;
-  /* Dark by default (bright photos); flipped to light on dark photos via the
-     .light modifier, keyed per photo in lib/hero.ts. */
-  color: #000;
   flex-wrap: wrap;
 }
 
-.metaStrong {
-  color: #000;
-}
+/* Too narrow to sit side by side: the tile drops below the title and the title stays. */
+@media (max-width: 900px) {
+  .inner {
+    --tile-w0: 100%;
+    padding-top: 48px;
+    row-gap: 24px;
+  }
 
-.metaSlash {
-  color: #000;
-}
+  .title {
+    font-size: clamp(48px, 7vw, 92px);
+  }
 
-/* Dark/night photos (tone: 'light' in lib/hero.ts): flip the black subheader
-   text to white. The red ROUND line and light title are unaffected. */
-.light .championship,
-.light .meta,
-.light .metaStrong,
-.light .metaSlash {
-  color: var(--text-bright);
+  .text {
+    min-height: 0;
+    max-width: none;
+    --figure-fade: 1;
+  }
+
+  .track {
+    grid-area: 2 / 1;
+  }
 }
 
 @media (max-width: 750px) {
   .inner {
-    padding: 18px 12px 18px;
+    --tile-h0: 210px;
+    padding: 24px 12px 0;
+    row-gap: 18px;
   }
 
   .title {
@@ -120,14 +183,5 @@
 
   .metaLine {
     margin-top: 12px;
-  }
-
-  /* No hero photo on phones (see HeroBackdrop) — always use the bright
-     treatment instead of keying off this weekend's photo tone. */
-  .championship,
-  .meta,
-  .metaStrong,
-  .metaSlash {
-    color: var(--text-bright);
   }
 }

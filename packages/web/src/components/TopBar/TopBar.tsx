@@ -1,6 +1,7 @@
 import type { RaceWeekend } from '../../api/types'
 import { prettifyCircuit } from '../../lib/format'
 import { Countdown } from './Countdown'
+import { NoticeSlot } from './NoticeSlot'
 import { StatTiles, type StatTilesProps } from './StatTiles'
 import styles from './TopBar.module.css'
 
@@ -22,7 +23,9 @@ export function TopBar({ weekend, raceStart, ...stats }: TopBarProps) {
           <span className={styles.race}>// {prettifyCircuit(weekend.circuit_id)}</span>
         </div>
         <div className={styles.stats}>
-          <StatTiles {...stats} />
+          <NoticeSlot>
+            <StatTiles {...stats} />
+          </NoticeSlot>
         </div>
         <div className={styles.clock}>
           <Countdown raceDate={weekend.race_date} raceStart={raceStart} />

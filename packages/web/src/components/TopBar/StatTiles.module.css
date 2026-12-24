@@ -13,7 +13,7 @@
     'sub   glyph';
   align-items: center;
   column-gap: 8px;
-  padding: 10px 12px;
+  padding: 7px 11px;
   text-align: left;
   color: inherit;
   background: var(--panel-tile);
@@ -41,7 +41,7 @@
   grid-area: label;
   font-family: var(--font-mono);
   font-size: 10px;
-  line-height: 1.2;
+  line-height: 1;
   letter-spacing: 0.1em;
   color: var(--text-muted);
   white-space: nowrap;
@@ -65,11 +65,11 @@
 
 .value {
   grid-area: value;
-  margin-top: 7px;
+  margin-top: 5px;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 28px;
-  line-height: 0.85;
+  font-size: 25px;
+  line-height: 0.8;
   color: var(--text-num);
   white-space: nowrap;
 }
@@ -80,16 +80,16 @@
 
 .unit {
   margin-left: 2px;
-  font-size: 15px;
+  font-size: 14px;
   color: var(--text-faint);
 }
 
 .sub {
   grid-area: sub;
-  margin-top: 6px;
+  margin-top: 5px;
   font-family: var(--font-mono);
   font-size: 9.5px;
-  line-height: 1.2;
+  line-height: 1;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--text-faint);
