@@ -13,9 +13,8 @@
   padding-top: 9px;
   padding-bottom: 9px;
   border-bottom: 1px solid var(--border-soft);
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  letter-spacing: 0.12em;
+  font-family: var(--font-sans);
+  font-size: 12px;
   color: var(--text-ghost);
 }
 

@@ -21,34 +21,34 @@ export function RaceTiming({ raceStats, loading, error }: Props) {
 
   return (
     <Panel className={styles.panel}>
-      <PanelHeader accent label="RACE_TIMING" sub="RACE_WINDOW" meta="LAST 5 · AVG" />
+      <PanelHeader accent label="Race timing" meta="Average of last 5 races" />
       {loading ? (
         <div className={styles.fill}>
-          <LoadingState label="LOADING TIMING" />
+          <LoadingState label="Loading timing" />
         </div>
       ) : timing ? (
         <div className={styles.body}>
           <div className={styles.durationCell}>
             <StatCell
-              label="AVG RACE DURATION"
+              label="Race duration"
               value={duration != null ? formatDuration(duration) : '—'}
             />
           </div>
           <div className={styles.spread}>
-            <div className={styles.sectionLabel}>FIELD SPREAD FROM WINNER</div>
-            <SpreadBar label="WINNER → P10" value={toP10} max={toLast} accent />
-            <SpreadBar label="WINNER → LAST" value={toLast} max={toLast} />
+            <div className={styles.sectionLabel}>Gap to the winner</div>
+            <SpreadBar label="10th place" value={toP10} max={toLast} accent />
+            <SpreadBar label="Last classified" value={toLast} max={toLast} />
           </div>
         </div>
       ) : error ? (
         <div className={styles.fill}>
-          <ErrorState message="couldn't load race timing" />
+          <ErrorState message="Couldn’t load race timing" />
         </div>
       ) : (
         <div className={styles.fill}>
           <EmptyState
-            label="NO TIMING DATA"
-            hint="race-stats not yet available for this circuit"
+            label="No timing data"
+            hint="Race stats not available yet for this circuit"
           />
         </div>
       )}

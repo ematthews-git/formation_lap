@@ -3,7 +3,7 @@ import type { Circuit, LapRecord } from '../../api/types'
 import { formatLapTime } from '../../lib/format'
 import styles from './CircuitFigures.module.css'
 
-/** The circuit's four headline numbers as a row of tiles: under the race title, and
+/** The circuit's four headline numbers in a ruled row: under the race title, and
  * inside the opened track tile (which covers the title). */
 export function CircuitFigures({
   circuit,
@@ -15,7 +15,7 @@ export function CircuitFigures({
   return (
     <div className={styles.wrap}>
       <dl className={styles.figures}>
-        <Figure label="FASTEST LAP">
+        <Figure label="Fastest lap">
           {lapRecord ? formatLapTime(lapRecord.lap_time_seconds) : '—'}
           {lapRecord && (
             <span className={styles.driver}>
@@ -23,9 +23,9 @@ export function CircuitFigures({
             </span>
           )}
         </Figure>
-        <Figure label="LAPS">{circuit?.num_laps ?? '—'}</Figure>
-        <Figure label="CORNERS">{circuit?.num_corners ?? '—'}</Figure>
-        <Figure label="STRAIGHT MODE ZONES">{circuit?.sm_zones ?? '—'}</Figure>
+        <Figure label="Laps">{circuit?.num_laps ?? '—'}</Figure>
+        <Figure label="Corners">{circuit?.num_corners ?? '—'}</Figure>
+        <Figure label="Straight mode zones">{circuit?.sm_zones ?? '—'}</Figure>
       </dl>
     </div>
   )

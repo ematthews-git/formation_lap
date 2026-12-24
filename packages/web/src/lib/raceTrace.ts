@@ -45,7 +45,7 @@ export interface DriverTrace {
 
 export interface RaceTraceData {
   season: number
-  /** Display label for the race, e.g. "SAMPLE GP · 2025". */
+  /** Display label for the race, e.g. "Qatar Grand Prix 2025". */
   label: string
   totalLaps: number
   /** Per-lap arrays, index 0 = lap 1. */
@@ -110,7 +110,7 @@ export function raceFromApi(blob: RaceTraceBlob): RaceTraceData {
     }))
   return {
     season: blob.season,
-    label: `${blob.event_name.toUpperCase()} · ${blob.season}`,
+    label: `${blob.event_name} ${blob.season}`,
     totalLaps: blob.total_laps,
     trackStatus: blob.track_status.map((s) =>
       STATUS_TOKENS.has(s as TrackStatus) ? (s as TrackStatus) : 'green',
@@ -174,7 +174,7 @@ export function buildAverageTrace(races: RaceTraceData[]): RaceTraceAverage | nu
   }
 
   return {
-    label: `${races.length}-RACE AVG`,
+    label: `Average of ${races.length} races`,
     totalLaps: maxLaps,
     nRaces: races.length,
     statusProb: {
@@ -198,17 +198,17 @@ export type RaceTraceView =
   | { mode: 'average'; average: RaceTraceAverage }
 
 /* ---- layout constants ---- */
-const PAD_L = 48 // room for the pace tick labels
-const PAD_R = 40 // room for the line-end labels
+const PAD_L = 62 // room for the pace tick labels
+const PAD_R = 58 // room for the line-end labels
 const PAD_T = 8
-const LANE_GAP = 18 // gap between lanes — fits the small lane label
+const LANE_GAP = 24 // gap between lanes — fits the small lane label
 const EXCITE_H = 46
 const OVERTAKE_H = 42
 const STATUS_GAP = 8
-const STATUS_H = 10
-const WEATHER_H = 9
+const STATUS_H = 15
+const WEATHER_H = 15
 const WEATHER_GAP = 3
-const AXIS_H = 18
+const AXIS_H = 22
 
 export interface Box {
   x0: number
@@ -238,7 +238,7 @@ export interface HeatCell {
 export interface StripGeom {
   y: number
   h: number
-  /** Small side label left of the strip, e.g. "STATUS" / "RAIN %". */
+  /** Small side label left of the strip, e.g. "Status" / "Rain %". */
   label: string
   /** Raw events (race views)... */
   segments?: StripSegment[]
@@ -253,7 +253,7 @@ export interface PathSegment {
 }
 
 export interface TraceLine {
-  /** Driver code, or "TOP 3" / "BOT 3" for the average view's mean lines. */
+  /** Driver code, or "Top 3" / "Bottom 3" for the average view's mean lines. */
   id: string
   /** Team for the line colour (see teamColor); null = no team on file. */
   teamId: string | null
@@ -469,8 +469,8 @@ export function buildRaceTrace(
    * above zero so the collapsing lanes never divide by a zero height. */
   const f = Math.max(0.001, 1 - expand)
   let y = PAD_T
-  y += 10 // lane-label line above the pace pane
-  const paceBase = (compact ? 150 : 200) + (allDrivers ? 56 : 0)
+  y += 14 // lane-label line above the pace pane
+  const paceBase = (compact ? 150 : 200) + (allDrivers ? (compact ? 126 : 76) : 0)
   const freed = LANE_GAP + EXCITE_H + LANE_GAP + OVERTAKE_H
   const paceH = paceBase + (1 - f) * freed
   const paceBox: Box = { x0: PAD_L, y0: y, x1: PAD_L + plotW, y1: y + paceH }
@@ -541,8 +541,8 @@ export function buildRaceTrace(
       { id: `${id}·hi`, teamId: null, tone, secondCar: false, series: rollingMean(b.upper, PACE_SMOOTH), interp: noInterp, pitLaps: [] },
       { id: `${id}·lo`, teamId: null, tone, secondCar: false, series: rollingMean(b.lower, PACE_SMOOTH), interp: noInterp, pitLaps: [] },
     ]
-    const top = bandRows('top', 'TOP 3', view.average.top3)
-    const bottom = bandRows('bottom', 'BOT 3', view.average.bottom3)
+    const top = bandRows('top', 'Top 3', view.average.top3)
+    const bottom = bandRows('bottom', 'Bottom 3', view.average.bottom3)
     rows = [top[0], bottom[0]]
     trios = [
       { tone: 'top', members: top },
@@ -592,7 +592,7 @@ export function buildRaceTrace(
   /* ---- lines ---- */
   const endYs = decollide(
     rows.map((r) => paceY(r.series[laps - 1])),
-    allDrivers ? (compact ? 10 : 11) : 11,
+    12,
     paceBox.y0 + 4,
     paceBox.y1 - 2,
   )
@@ -660,14 +660,14 @@ export function buildRaceTrace(
     status = {
       y: statusY,
       h: STATUS_H,
-      label: 'STATUS',
+      label: 'Status',
       segments: toStrip(view.race.trackStatus, laps, edge),
     }
     if (hasWeather) {
       weather = {
         y: weatherY,
         h: WEATHER_H,
-        label: 'RAIN',
+        label: 'Rain',
         segments: toStrip(view.race.weather, laps, edge, 'dry'),
       }
     }
@@ -679,21 +679,22 @@ export function buildRaceTrace(
     status = {
       y: statusY,
       h: STATUS_H,
-      label: 'STATUS %',
+      label: 'Status %',
       heat: toHeat(combined, laps, edge),
     }
     if (hasWeather) {
       weather = {
         y: weatherY,
         h: WEATHER_H,
-        label: 'RAIN %',
+        label: 'Rain %',
         heat: toHeat(view.average.rainProb, laps, edge),
       }
     }
   }
 
   const xTicks: { x: number; label: string }[] = []
-  for (let l = 10; l <= laps - 4; l += 10) xTicks.push({ x: lapX(l), label: `L${l}` })
+  // Every tenth lap, dropping one that would crowd the final lap's label.
+  for (let l = 10; lapX(laps) - lapX(l) >= 28; l += 10) xTicks.push({ x: lapX(l), label: `L${l}` })
   xTicks.unshift({ x: lapX(1), label: 'L1' })
   xTicks.push({ x: lapX(laps), label: `L${laps}` })
 

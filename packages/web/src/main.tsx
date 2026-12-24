@@ -32,7 +32,7 @@ createRoot(document.getElementById('root')!).render(
     <QueryClientProvider client={queryClient}>
       {/* Last-resort boundary for errors outside the per-section ones (header,
           top bar) — degrades to an error card instead of a white screen. */}
-      <SectionBoundary label="FORMATION_LAP // BRIEFING">
+      <SectionBoundary label="Formation Lap">
         <App />
       </SectionBoundary>
     </QueryClientProvider>

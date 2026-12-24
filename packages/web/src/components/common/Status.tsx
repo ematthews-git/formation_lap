@@ -1,7 +1,7 @@
 import styles from './Status.module.css'
 
 /** Shown while a query is in flight. */
-export function LoadingState({ label = 'LOADING' }: { label?: string }) {
+export function LoadingState({ label = 'Loading' }: { label?: string }) {
   return (
     <div className={`${styles.status} ${styles.loading}`}>
       <span className={styles.dot} />
@@ -15,7 +15,7 @@ export function LoadingState({ label = 'LOADING' }: { label?: string }) {
  * sections whose backend job/endpoint isn't implemented (live-API-only mode).
  */
 export function EmptyState({
-  label = 'NO DATA YET',
+  label = 'No data yet',
   hint,
 }: {
   label?: string
@@ -33,7 +33,7 @@ export function EmptyState({
 export function ErrorState({ message }: { message?: string }) {
   return (
     <div className={`${styles.status} ${styles.error}`}>
-      <span className={styles.label}>FEED ERROR</span>
+      <span className={styles.label}>Couldn’t load this</span>
       {message && <span className={styles.hint}>{message}</span>}
     </div>
   )

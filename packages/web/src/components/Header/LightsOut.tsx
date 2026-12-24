@@ -16,10 +16,8 @@ export function LightsOut({
 
   return (
     <div className={styles.times}>
-      <span className={styles.label}>LIGHTS OUT</span>
-      <span>{formatClock(target, timezone)} circuit</span>
-      <span>//</span>
-      <span>{formatClock(target)} local</span>
+      <span>Lights out {formatClock(target, timezone)}</span>
+      <span>{formatClock(target)} your time</span>
     </div>
   )
 }

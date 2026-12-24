@@ -3,7 +3,7 @@ import { Panel } from '../common/Panel'
 import { PanelHeader } from '../common/PanelHeader'
 import { StatCell } from '../common/StatCell'
 import { EmptyState, ErrorState, LoadingState } from '../common/Status'
-import { formatLapTime, prettifyCircuit } from '../../lib/format'
+import { formatLapTime } from '../../lib/format'
 import { pathStartPoint } from '../../lib/trackPath'
 import styles from './CircuitProfile.module.css'
 
@@ -45,10 +45,9 @@ export function CircuitProfile({
     <Panel frosted expandable anchor="trk-profile" className={styles.panel}>
       <PanelHeader
         expandable
-        label="TRK_PROFILE"
-        sub={circuit ? prettifyCircuit(circuit.circuit_id).toUpperCase() : undefined}
+        label="Track"
         meta={
-          circuit ? `${circuit.track_length_km.toFixed(3)} KM` : undefined
+          circuit ? `${circuit.track_length_km.toFixed(3)} km` : undefined
         }
       />
       <div className={styles.body}>
@@ -74,46 +73,46 @@ export function CircuitProfile({
               <circle cx={startX} cy={startY} r="4" fill="var(--accent)" />
             </svg>
           ) : (
-            circuit && <EmptyState label="NEW CIRCUIT" hint="No track outline yet" />
+            circuit && <EmptyState label="New circuit" hint="No track outline yet" />
           )}
         </div>
 
         <div className={styles.stats}>
           {circuitLoading && !circuit ? (
             <div className={styles.span2}>
-              <LoadingState label="LOADING CIRCUIT" />
+              <LoadingState label="Loading circuit" />
             </div>
           ) : circuit ? (
             <>
               <div className={styles.cellBorder}>
-                <StatCell label="LAPS" value={circuit.num_laps} size="md" />
+                <StatCell label="Laps" value={circuit.num_laps} size="md" />
               </div>
               <div className={`${styles.cellBorder} ${styles.cellLeft}`}>
-                <StatCell label="DISTANCE" value={distance} unit="km" size="md" />
+                <StatCell label="Distance" value={distance} unit="km" size="md" />
               </div>
               <div className={`${styles.cellBorder} ${styles.cellLeft}`}>
                 <StatCell
-                  label="OVERTAKES/RACE"
+                  label="Overtakes per race"
                   value={avgOvertakes != null ? avgOvertakes.toFixed(1) : '—'}
                   size="md"
                 />
               </div>
               <div className={styles.cellBorder}>
-                <StatCell label="STRAIGHT MODE ZONES" value={circuit.sm_zones} size="md" />
+                <StatCell label="Straight mode zones" value={circuit.sm_zones} size="md" />
               </div>
               <div className={`${styles.cellBorder} ${styles.cellLeft}`}>
-                <StatCell label="CORNERS" value={circuit.num_corners} size="md" />
+                <StatCell label="Corners" value={circuit.num_corners} size="md" />
               </div>
               <div className={`${styles.cellBorder} ${styles.cellLeft}`}>
                 <StatCell
-                  label="OVERTAKES IN L1"
+                  label="Overtakes on lap 1"
                   value={lap1Share != null ? lap1Share : '—'}
                   unit={lap1Share != null ? '%' : undefined}
                   size="md"
                 />
               </div>
               <div className={styles.lapRecord} data-jump="lap-record">
-                <div className={styles.lapRecordLabel}>LAP RECORD</div>
+                <div className={styles.lapRecordLabel}>Lap record</div>
                 {lapRecordLoading ? (
                   <LoadingState />
                 ) : lapRecord ? (
@@ -126,7 +125,7 @@ export function CircuitProfile({
                     </span>
                   </div>
                 ) : (
-                  <EmptyState hint="Lap-record not found" />
+                  <EmptyState hint="Lap record not found" />
                 )}
               </div>
             </>
@@ -136,7 +135,7 @@ export function CircuitProfile({
             </div>
           ) : (
             <div className={styles.span2}>
-              <EmptyState label="NO CIRCUIT DATA" />
+              <EmptyState label="No circuit data" />
             </div>
           )}
         </div>

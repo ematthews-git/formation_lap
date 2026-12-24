@@ -82,23 +82,22 @@ export function DriverForm({
 
   return (
     <CollapsiblePanel
-      label="DRIVER_FORM"
-      sub="TOP_10"
-      meta={afterRound != null ? `CHAMPIONSHIP · AFTER R${afterRound}` : 'GRID'}
+      label="Driver form"
+      meta={afterRound != null ? `Top 10 after round ${afterRound}` : 'Grid'}
     >
       <div className={styles.headRow}>
         <span>#</span>
-        <span>DRIVER</span>
-        <span>TEAM</span>
-        <span className={styles.center}>LAST 5</span>
-        <span className={styles.right}>LAST</span>
-        <span className={styles.right}>PTS</span>
+        <span>Driver</span>
+        <span>Team</span>
+        <span className={styles.center}>Last 5</span>
+        <span className={styles.right}>Last</span>
+        <span className={styles.right}>Points</span>
       </div>
 
       {driversError ? (
         <ErrorState message="Could not load the driver grid" />
       ) : driversLoading && !drivers ? (
-        <LoadingState label="LOADING GRID" />
+        <LoadingState label="Loading grid" />
       ) : drivers && drivers.length > 0 ? (
         buildRows(drivers, standings, raceResults).map((row, i) => (
           <div key={row.name} className={styles.row}>
@@ -120,7 +119,7 @@ export function DriverForm({
           </div>
         ))
       ) : (
-        <EmptyState label="NO DRIVERS" />
+        <EmptyState label="No drivers" />
       )}
     </CollapsiblePanel>
   )

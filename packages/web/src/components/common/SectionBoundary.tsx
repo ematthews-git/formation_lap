@@ -4,7 +4,7 @@ import { PanelHeader } from './PanelHeader'
 import { ErrorState } from './Status'
 
 interface Props {
-  /** Panel-header label for the fallback card, e.g. "STRATEGY_ENGINE". */
+  /** Panel-header label for the fallback card, e.g. "Strategy". */
   label: string
   children: ReactNode
 }

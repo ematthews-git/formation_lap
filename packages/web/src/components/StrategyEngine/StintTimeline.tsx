@@ -9,6 +9,9 @@ const COMPOUND_STYLE: Record<string, { color: string; bg: string; short: string 
 const FALLBACK = { color: 'var(--text-faint)', bg: 'var(--panel-raised)', short: '?' }
 const styleFor = (c: string) => COMPOUND_STYLE[c] ?? FALLBACK
 
+/** The API's "MEDIUM" → "Medium". */
+const titleCase = (c: string) => c.charAt(0) + c.slice(1).toLowerCase()
+
 /** Colour a plausibility tier: most likely = gold, alternative = neutral, long-shot = faint. */
 function tierColor(tier: string): string {
   const t = tier.toLowerCase()
@@ -61,12 +64,12 @@ export function StintTimeline({ strategies }: { strategies: StrategyWithStints[]
   return (
     <div>
       <div className={styles.head}>
-        <span className={styles.label}>STINT PLAN · {raceLaps} LAPS</span>
+        <span className={styles.label}>Stint plan, {raceLaps} laps</span>
         <div className={styles.legend}>
           {(['SOFT', 'MEDIUM', 'HARD'] as const).map((c) => (
             <span key={c} className={styles.legendItem}>
               <span className={styles.swatch} style={{ background: styleFor(c).color }} />
-              {c}
+              {titleCase(c)}
             </span>
           ))}
         </div>
@@ -79,15 +82,15 @@ export function StintTimeline({ strategies }: { strategies: StrategyWithStints[]
           <div key={strategy.id ?? strategy.label} className={styles.row}>
             <div className={styles.rowLabel}>
               <div className={styles.rowName}>
-                <span className={styles.stops}>{strategy.num_stops}-STOP</span>
-                {strategy.is_base && <span className={styles.rec}>REC</span>}
+                <span className={styles.stops}>{strategy.num_stops}-stop</span>
+                {strategy.is_base && <span className={styles.rec}>Best</span>}
               </div>
               <span className={styles.seq}>{seq}</span>
               {strategy.tier && (
                 <span className={styles.tier} style={{ color: tierColor(strategy.tier) }}>
-                  {strategy.tier.toUpperCase()}
+                  {strategy.tier}
                   {strategy.plausibility != null &&
-                    ` · ${Math.round(strategy.plausibility * 100)}%`}
+                    `, ${Math.round(strategy.plausibility * 100)}%`}
                 </span>
               )}
             </div>
@@ -102,7 +105,7 @@ export function StintTimeline({ strategies }: { strategies: StrategyWithStints[]
                     borderTopColor: styleFor(b.compound).color,
                   }}
                 >
-                  <span className={styles.barName}>{b.compound}</span>
+                  <span className={styles.barName}>{titleCase(b.compound)}</span>
                   <span className={styles.barLaps}>
                     L{b.startLap}–{b.endLap}
                   </span>

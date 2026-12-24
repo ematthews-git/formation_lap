@@ -1,7 +1,7 @@
 import type { RaceResult } from '../../api/types'
 import { CollapsiblePanel } from '../common/CollapsiblePanel'
 import { EmptyState, ErrorState, LoadingState } from '../common/Status'
-import { prettifyCircuit, teamColor } from '../../lib/format'
+import { teamColor } from '../../lib/format'
 import styles from './PastResults.module.css'
 
 interface RaceGroup {
@@ -25,24 +25,22 @@ function groupRaces(results: RaceResult[]): RaceGroup[] {
 }
 
 interface Props {
-  circuitId: string
   podiums: RaceResult[] | undefined
   loading: boolean
   /** Query failure (network/5xx) — distinct from "no history at this circuit". */
   error?: boolean
 }
 
-export function PastResults({ circuitId, podiums, loading, error }: Props) {
+export function PastResults({ podiums, loading, error }: Props) {
   const races = podiums ? groupRaces(podiums) : []
 
   return (
     <CollapsiblePanel
-      label="PAST_RESULTS"
-      sub={prettifyCircuit(circuitId).toUpperCase()}
-      meta={races.length > 0 ? `LAST ${races.length}` : undefined}
+      label="Past results"
+      meta={races.length > 0 ? `Last ${races.length} races` : undefined}
     >
       {loading && !podiums ? (
-        <LoadingState label="LOADING RESULTS" />
+        <LoadingState label="Loading results" />
       ) : races.length > 0 ? (
         <div>
           {races.map((race) => {
@@ -74,11 +72,11 @@ export function PastResults({ circuitId, podiums, loading, error }: Props) {
           })}
         </div>
       ) : error ? (
-        <ErrorState message="couldn't load past results" />
+        <ErrorState message="Couldn’t load past results" />
       ) : (
         <EmptyState
-          label="NO PAST RESULTS"
-          hint="new venue or no race history at this circuit"
+          label="No past results"
+          hint="New venue or no race history at this circuit"
         />
       )}
     </CollapsiblePanel>

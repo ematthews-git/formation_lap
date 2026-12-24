@@ -3,9 +3,8 @@
 }
 
 .label {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.14em;
+  font-family: var(--font-sans);
+  font-size: 12px;
   color: var(--text-fainter);
   margin-bottom: 6px;
 }

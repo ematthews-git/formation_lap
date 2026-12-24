@@ -1,3 +1,4 @@
+import type { RaceResult } from '../../api/types'
 import { useCountdown } from '../../lib/useCountdown'
 import { raceTarget } from '../../lib/circuitTime'
 import styles from './Countdown.module.css'
@@ -18,14 +19,16 @@ function Digits({ value }: { value: string }) {
   )
 }
 
-/** Ticking lights-out countdown — DD:HH:MM.SS. Once the clock hits zero it flips
-    to a race-underway / race-complete state instead of sitting at 00:00:00. */
+/** Ticking lights-out countdown — DD:HH:MM.SS. Once the race has been run
+    its winner takes the clock's place. */
 export function Countdown({
   raceDate,
   raceStart,
+  winner,
 }: {
   raceDate: string | undefined
   raceStart: string | undefined
+  winner: RaceResult | undefined
 }) {
   const target = raceTarget(raceDate, raceStart)
   const { d, h, m, s, done } = useCountdown(target)
@@ -33,16 +36,24 @@ export function Countdown({
   if (done) {
     const startMs = target ? Date.parse(target) : NaN
     const racing = !Number.isNaN(startMs) && Date.now() - startMs < RACE_WINDOW_MS
+    if (winner) {
+      return (
+        <div className={styles.countdown}>
+          <div className={styles.label}>Winner</div>
+          <div className={styles.winner}>{winner.family_name}</div>
+        </div>
+      )
+    }
     return (
-      <div className={styles.raceState}>
-        {racing ? 'LIGHTS OUT' : 'RACE COMPLETE'}
+      <div className={`${styles.raceState} ${racing ? styles.racing : ''}`}>
+        {racing ? 'Race under way' : 'Race complete'}
       </div>
     )
   }
 
   return (
     <div className={styles.countdown}>
-      <div className={styles.label}>LIGHTS OUT IN</div>
+      <div className={styles.label}>Lights out in</div>
       <div className={styles.clock}>
         <Digits value={d} />:<Digits value={h} />:<Digits value={m} />
         <span className={styles.seconds}>.<Digits value={s} /></span>

@@ -6,12 +6,9 @@
 }
 
 .label {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  /* Cancel the trailing letter-space so the label ends flush with the clock. */
-  margin-right: -0.14em;
-  color: var(--text-faint);
+  font-size: 12px;
+  line-height: 1;
+  color: var(--text-muted);
 }
 
 /* No fixed width: each digit below is pinned to its own 1ch slot, so the
@@ -31,16 +28,30 @@
   color: var(--accent-hot);
 }
 
-/* Post-zero replacement for the clock ("LIGHTS OUT" / "RACE COMPLETE"), sized
-   down since the text runs wider than the digit train. */
+/* What replaces the clock after lights out, sized down since a name runs wider than
+   the digits. */
+.winner,
 .raceState {
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 31px;
   line-height: 0.84;
   letter-spacing: 0.01em;
-  color: var(--accent-hot);
+  text-transform: uppercase;
   white-space: nowrap;
+}
+
+.winner {
+  color: var(--gold);
+}
+
+/* Race run, results not in yet: nothing to announce, so it stays quiet. */
+.raceState {
+  color: var(--text-dim);
+}
+
+.racing {
+  color: var(--accent-hot);
 }
 
 /* Saira Condensed's digit glyphs are proportional (no tabular-figures
@@ -58,14 +69,11 @@
     gap: 6px;
   }
 
-  .label {
-    font-size: 9px;
-  }
-
   .clock {
     font-size: 30px;
   }
 
+  .winner,
   .raceState {
     font-size: 24px;
   }

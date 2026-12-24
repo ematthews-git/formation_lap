@@ -6,7 +6,7 @@ import styles from './ConstructorStandings.module.css'
 
 interface Props {
   standings: Standing[] | undefined
-  /** Previous season's final standings — the "LAST" column. */
+  /** Previous season's final standings — the "Last year" column. */
   lastSeason: Standing[] | undefined
   loading: boolean
   error: boolean
@@ -34,20 +34,20 @@ export function ConstructorStandings({
 
   return (
     <CollapsiblePanel
-      label="CONSTRUCTORS"
-      meta={afterRound != null ? `CHAMPIONSHIP · AFTER R${afterRound}` : 'GRID'}
+      label="Constructors"
+      meta={afterRound != null ? `After round ${afterRound}` : undefined}
     >
       <div className={styles.headRow}>
         <span>#</span>
-        <span>TEAM</span>
-        <span className={styles.right}>LAST</span>
-        <span className={styles.right}>PTS</span>
+        <span>Team</span>
+        <span className={styles.right}>Last year</span>
+        <span className={styles.right}>Points</span>
       </div>
 
       {error ? (
         <ErrorState message="Could not load constructor standings" />
       ) : loading && !standings ? (
-        <LoadingState label="LOADING STANDINGS" />
+        <LoadingState label="Loading standings" />
       ) : rows.length > 0 ? (
         rows.map((s) => {
           const lastYr = s.team_id ? (lastFinishByTeam.get(s.team_id) ?? null) : null
@@ -69,7 +69,7 @@ export function ConstructorStandings({
           )
         })
       ) : (
-        <EmptyState label="NO STANDINGS" />
+        <EmptyState label="No standings" />
       )}
     </CollapsiblePanel>
   )

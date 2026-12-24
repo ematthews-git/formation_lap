@@ -53,15 +53,15 @@ export function Header({ weekend, circuit, lapRecord, totalRounds, raceStart }: 
     <header className={styles.header}>
       <div className={`${styles.inner} ${trackOpen ? styles.trackOpen : ''}`}>
         <div className={styles.text}>
-          <div className={styles.heading}>
+          <div>
             <div className={styles.roundLine}>
               <span className={styles.round}>
-                ROUND_{String(weekend.round_number).padStart(2, '0')} / {totalRounds}
+                Round {weekend.round_number} of {totalRounds}
               </span>
               <span className={styles.championship}>
-                FIA F1 WORLD CHAMPIONSHIP · {weekend.season}
+                {weekend.season} FIA Formula One World Championship
               </span>
-              {weekend.is_sprint && <span className={styles.sprint}>SPRINT</span>}
+              {weekend.is_sprint && <span className={styles.sprint}>Sprint weekend</span>}
             </div>
 
             <h1 className={styles.title}>{weekend.event_name}</h1>
@@ -69,14 +69,10 @@ export function Header({ weekend, circuit, lapRecord, totalRounds, raceStart }: 
             {/* circuit meta + lights-out times */}
             <div className={styles.metaLine}>
               <div className={styles.meta}>
-                <span>{prettifyCircuit(weekend.circuit_id)} Circuit</span>
-                {circuit && (
-                  <>
-                    <span>//</span>
-                    <span>{circuit.country}</span>
-                  </>
-                )}
-                <span>//</span>
+                <span>
+                  {prettifyCircuit(weekend.circuit_id)} Circuit
+                  {circuit && `, ${circuit.country}`}
+                </span>
                 <span>{formatRaceDate(weekend.race_date)}</span>
               </div>
 

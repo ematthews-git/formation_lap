@@ -50,13 +50,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .expand {
-  display: inline-flex;
-  color: var(--expand-icon, var(--text-ghost));
-  transition: color 0.15s ease;
-}
-
-.chevron {
+  .expand,
+  .chevron {
     transition: none;
   }
 }
@@ -75,20 +70,14 @@
 }
 
 .label {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  color: var(--text-dim);
+  font-size: 14px;
+  line-height: 1.3;
   font-weight: 600;
-}
-
-.slash {
-  color: var(--text-rule);
+  color: var(--text-bright);
 }
 
 .meta {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  color: var(--text-ghost);
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--text-faint);
 }

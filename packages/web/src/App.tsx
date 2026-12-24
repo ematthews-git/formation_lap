@@ -92,7 +92,7 @@ export default function App() {
     return (
       <div className={styles.fullState}>
         {weekends.isLoading ? (
-          <LoadingState label="LOADING CALENDAR" />
+          <LoadingState label="Loading calendar" />
         ) : (
           <ErrorState
             message={`No race weekends found for ${SEASON}. Seed them: formation-data weekends seed --season ${SEASON}`}
@@ -109,6 +109,10 @@ export default function App() {
   // Real lights-out instant for the countdown/clocks; undefined until the sessions
   // query resolves.
   const raceStart = sessions.data?.find((s) => s.kind === 'race')?.start_time
+  // Undefined until the race has been run and its results saved.
+  const winner = raceResults.data?.find(
+    (r) => r.round_number === featured.round_number && r.position === 1,
+  )
 
   return (
     <div className={styles.page}>
@@ -121,6 +125,7 @@ export default function App() {
         raceStats={circuitRaceStats.data}
         simStats={simStats.data}
         fallbackStats={simStatsLastSeason.data}
+        winner={winner}
       />
 
       <div className={styles.stage}>
@@ -135,7 +140,7 @@ export default function App() {
 
         <main className={styles.main}>
         <section className={`${styles.splitWide} ${styles.profileRow}`}>
-          <SectionBoundary label="TRK_PROFILE">
+          <SectionBoundary label="Track">
             <CircuitProfile
               circuit={circuit.data}
               circuitLoading={circuit.isLoading}
@@ -145,7 +150,7 @@ export default function App() {
               raceStats={circuitRaceStats.data}
             />
           </SectionBoundary>
-          <SectionBoundary label="MET_FORECAST">
+          <SectionBoundary label="Weather">
             <WeatherStrip
               weather={weather.data}
               weatherLoading={weather.isLoading}
@@ -155,7 +160,7 @@ export default function App() {
           </SectionBoundary>
         </section>
 
-        <SectionBoundary label="STRATEGY_ENGINE">
+        <SectionBoundary label="Strategy">
           <StrategyEngine
             weekend={featured}
             circuitRaceStats={circuitRaceStats.data}
@@ -175,7 +180,7 @@ export default function App() {
           />
         </SectionBoundary>
 
-        <SectionBoundary label="RACE_TRACE">
+        <SectionBoundary label="Race trace">
           <RaceTrace
             circuitId={featured.circuit_id}
             traces={raceTraces.data}
@@ -185,16 +190,15 @@ export default function App() {
         </SectionBoundary>
 
         <section className={styles.splitWide}>
-          <SectionBoundary label="QUALI_METRICS">
+          <SectionBoundary label="Qualifying">
             <QualiMetrics
-              circuitId={featured.circuit_id}
               raceStats={circuitRaceStats.data}
               loading={circuitRaceStats.isLoading}
               error={circuitRaceStats.isError}
               calendarAverages={calendarGridAverages.data}
             />
           </SectionBoundary>
-          <SectionBoundary label="RACE_TIMING">
+          <SectionBoundary label="Race timing">
             <RaceTiming
               raceStats={circuitRaceStats.data}
               loading={circuitRaceStats.isLoading}
@@ -204,18 +208,16 @@ export default function App() {
         </section>
 
         <section className={`${styles.splitWide} ${styles.alignStart}`}>
-          <SectionBoundary label="WEEKEND_SCHEDULE">
+          <SectionBoundary label="Schedule">
             <WeekendSchedule
-              circuitId={featured.circuit_id}
               timezone={circuit.data?.timezone}
               sessions={sessions.data}
               loading={sessions.isLoading}
               error={sessions.isError}
             />
           </SectionBoundary>
-          <SectionBoundary label="PAST_RESULTS">
+          <SectionBoundary label="Past results">
             <PastResults
-              circuitId={featured.circuit_id}
               podiums={podiums.data}
               loading={podiums.isLoading}
               error={podiums.isError}
@@ -224,7 +226,7 @@ export default function App() {
         </section>
 
         <section className={`${styles.splitWide} ${styles.alignStart}`}>
-          <SectionBoundary label="DRIVER_FORM">
+          <SectionBoundary label="Driver form">
             <DriverForm
               drivers={drivers.data}
               driversLoading={drivers.isLoading}
@@ -233,7 +235,7 @@ export default function App() {
               raceResults={raceResults.data}
             />
           </SectionBoundary>
-          <SectionBoundary label="CONSTRUCTORS">
+          <SectionBoundary label="Constructors">
             <ConstructorStandings
               standings={constructorStandings.data}
               lastSeason={lastSeasonConstructors.data}

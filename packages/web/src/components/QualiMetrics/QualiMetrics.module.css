@@ -56,9 +56,8 @@
 .tickEnd,
 .axisTitleX,
 .axisTitleY {
-  font-family: var(--font-mono);
-  font-size: 8px;
-  letter-spacing: 0.08em;
+  font-family: var(--font-sans);
+  font-size: 9px;
   fill: var(--text-ghost);
 }
 
@@ -74,7 +73,6 @@
 .axisTitleY {
   text-anchor: middle;
   fill: var(--text-fainter);
-  letter-spacing: 0.16em;
 }
 
 .legend {
@@ -86,9 +84,8 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 0.1em;
+  font-family: var(--font-sans);
+  font-size: 11px;
   color: var(--text-fainter);
 }
 
@@ -128,9 +125,8 @@
 }
 
 .groupLabel {
-  font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 0.16em;
+  font-family: var(--font-sans);
+  font-size: 12px;
   color: var(--text-fainter);
   padding: 4px 18px 6px;
 }

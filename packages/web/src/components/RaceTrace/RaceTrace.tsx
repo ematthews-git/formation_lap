@@ -3,7 +3,7 @@ import type { RaceTrace as ApiRaceTrace } from '../../api/types'
 import { Panel } from '../common/Panel'
 import { PanelHeader } from '../common/PanelHeader'
 import { EmptyState, ErrorState, LoadingState } from '../common/Status'
-import { prettifyCircuit, teamColor } from '../../lib/format'
+import { teamColor } from '../../lib/format'
 import { useMediaQuery } from '../../lib/useMediaQuery'
 import { useElementWidth } from '../../lib/useElementWidth'
 import { useTween } from '../../lib/useTween'
@@ -23,7 +23,7 @@ import {
 import styles from './RaceTrace.module.css'
 
 /*
- * RACE_TRACE — lap-by-lap story of a race as a stack of lanes on one shared
+ * Race trace: lap-by-lap story of a race as a stack of lanes on one shared
  * lap axis: the pace pane (envelope bands with team-coloured lines inside, or
  * every classified driver individually), an excitement-index lane,
  * overtakes-per-lap bars, and the track-status + weather strips along the
@@ -42,18 +42,18 @@ const STATUS_CLASS: Record<TrackStatus, string> = {
 }
 
 const STATUS_NAME: Record<TrackStatus, string> = {
-  green: 'GREEN',
-  yellow: 'YELLOW',
-  vsc: 'VSC',
-  sc: 'SAFETY CAR',
-  red: 'RED FLAG',
+  green: 'Green',
+  yellow: 'Yellow',
+  vsc: 'Virtual safety car',
+  sc: 'Safety car',
+  red: 'Red flag',
 }
 
 /** Short in-strip tag for a wide status segment. */
 const STATUS_TAG: Partial<Record<TrackStatus, string>> = {
   vsc: 'VSC',
   sc: 'SC',
-  red: 'RED',
+  red: 'Red',
 }
 
 const WEATHER_CLASS: Record<Exclude<WeatherState, 'dry'>, string> = {
@@ -139,13 +139,12 @@ export function RaceTrace({ circuitId, traces, loading, error }: Props) {
     <Panel strong>
       <PanelHeader
         accent
-        label="RACE_TRACE"
-        sub={circuitId ? prettifyCircuit(circuitId).toUpperCase() : undefined}
+        label="Race trace"
         meta={label}
       />
       <div className={styles.body}>
         {loading ? (
-          <LoadingState label="LOADING RACE TRACES" />
+          <LoadingState label="Loading race traces" />
         ) : view ? (
           <>
             {/* view controls: average / race, driver scope, and pane expand */}
@@ -157,7 +156,7 @@ export function RaceTrace({ circuitId, traces, loading, error }: Props) {
                     className={`${styles.btn} ${isAvg ? styles.btnActive : ''}`}
                     onClick={() => setSel('avg')}
                   >
-                    AVG
+                    Average
                   </button>
                 )}
                 {races.map((r, i) => (
@@ -178,7 +177,7 @@ export function RaceTrace({ circuitId, traces, loading, error }: Props) {
                     className={`${styles.btn} ${scope === 'trios' || isAvg ? styles.btnActive : ''}`}
                     onClick={() => setScope('trios')}
                   >
-                    TOP/BOT 3
+                    Top and bottom 3
                   </button>
                   <button
                     type="button"
@@ -187,7 +186,7 @@ export function RaceTrace({ circuitId, traces, loading, error }: Props) {
                     disabled={isAvg}
                     title={isAvg ? 'Average trace is top/bottom-3 only' : undefined}
                   >
-                    ALL DRIVERS
+                    All drivers
                   </button>
                 </div>
                 <button
@@ -208,7 +207,7 @@ export function RaceTrace({ circuitId, traces, loading, error }: Props) {
                       <path d="M3.5 1 H1 V3.5 M6.5 9 H9 V6.5" />
                     )}
                   </svg>
-                  {expanded ? 'COLLAPSE' : 'EXPAND'}
+                  {expanded ? 'Collapse' : 'Expand'}
                 </button>
               </div>
             </div>
@@ -248,7 +247,7 @@ export function RaceTrace({ circuitId, traces, loading, error }: Props) {
                           y2={t.y}
                           className={styles.gridline}
                         />
-                        <text x={geom.plot.x0 - 6} y={t.y + 2.5} className={styles.tickEnd}>
+                        <text x={geom.plot.x0 - 6} y={t.y + 4} className={styles.tickEnd}>
                           {t.label}
                         </text>
                       </g>
@@ -264,8 +263,8 @@ export function RaceTrace({ circuitId, traces, loading, error }: Props) {
                       />
                     ))}
                     <text x={geom.plot.x0} y={geom.pace.box.y0 - 6} className={styles.laneLabel}>
-                      RACE PACE · {PACE_SMOOTH > 1 ? `${PACE_SMOOTH}-LAP SMOOTH` : 'RAW'} · FASTER ▲
-                      {isAvg && ` · MEAN OF ${average!.nRaces} RACES`}
+                      Race pace, faster is higher
+                      {isAvg && `, average of ${average!.nRaces} races`}
                     </text>
 
                     {/* pace: envelopes first, lines inside, pit markers on top */}
@@ -304,7 +303,7 @@ export function RaceTrace({ circuitId, traces, loading, error }: Props) {
                         ))}
                         <text
                           x={line.endLabel.x}
-                          y={line.endLabel.y + 3}
+                          y={line.endLabel.y + 4}
                           className={styles.endLabel}
                           style={{ fill: lineColor(line) }}
                         >
@@ -323,7 +322,7 @@ export function RaceTrace({ circuitId, traces, loading, error }: Props) {
                           y={geom.excitement.box.y0 - 6}
                           className={styles.laneLabel}
                         >
-                          EXCITEMENT INDEX · 0–100{isAvg && ' · MEAN'}
+                          Excitement, 0–100{isAvg && ', average'}
                         </text>
                         <line
                           x1={geom.plot.x0}
@@ -341,7 +340,7 @@ export function RaceTrace({ circuitId, traces, loading, error }: Props) {
                           y={geom.overtakes.box.y0 - 6}
                           className={styles.laneLabel}
                         >
-                          OVERTAKES / LAP{isAvg && ' · MEAN'}
+                          Overtakes per lap{isAvg && ', average'}
                         </text>
                         <line
                           x1={geom.plot.x0}
@@ -385,7 +384,7 @@ export function RaceTrace({ circuitId, traces, loading, error }: Props) {
                           <g key={si}>
                             <text
                               x={geom.plot.x0 - 6}
-                              y={strip.y + strip.h / 2 + 2.5}
+                              y={strip.y + strip.h / 2 + 4}
                               className={styles.stripSideLabel}
                             >
                               {strip.label}
@@ -404,13 +403,13 @@ export function RaceTrace({ circuitId, traces, loading, error }: Props) {
                                   }
                                 />
                                 {s.labelled &&
-                                  (si === 0 ? STATUS_TAG[s.kind as TrackStatus] : 'RAIN') && (
+                                  (si === 0 ? STATUS_TAG[s.kind as TrackStatus] : 'Rain') && (
                                     <text
                                       x={s.x + s.w / 2}
-                                      y={strip.y + strip.h - 2.5}
+                                      y={strip.y + strip.h / 2 + 4}
                                       className={styles.stripLabel}
                                     >
-                                      {si === 0 ? STATUS_TAG[s.kind as TrackStatus] : 'RAIN'}
+                                      {si === 0 ? STATUS_TAG[s.kind as TrackStatus] : 'Rain'}
                                     </text>
                                   )}
                               </g>
@@ -466,16 +465,16 @@ export function RaceTrace({ circuitId, traces, loading, error }: Props) {
             <Legend view={view} expanded={expanded} />
             <div className={styles.footnote}>
               {isAvg
-                ? `BANDS = TOP/BOTTOM-3 PACE ENVELOPE AVERAGED OVER ${average!.nRaces} RACES · STRIP OPACITY = PER-LAP PROBABILITY · HOVER FOR VALUES`
-                : 'DASHED-DIM = PACE INTERPOLATED THROUGH PIT / NEUTRALISED LAPS · HOVER FOR RAW TIMES'}
+                ? `Bands show the pace range of the top and bottom three, averaged over ${average!.nRaces} races. Brighter strips mean a higher chance on that lap. Hover for values.`
+                : `Pace is a ${PACE_SMOOTH}-lap average. Dashed stretches are estimated through pit stops and safety cars. Hover for raw times.`}
             </div>
           </>
         ) : error ? (
-          <ErrorState message="couldn't load race traces" />
+          <ErrorState message="Couldn’t load race traces" />
         ) : (
           <EmptyState
-            label="NO RACE TRACES"
-            hint="available once the race-traces backfill has run for this circuit"
+            label="No race traces"
+            hint="Not processed yet for this circuit"
           />
         )}
       </div>
@@ -499,11 +498,11 @@ function Legend({ view, expanded }: { view: RaceTraceView; expanded: boolean }) 
     <div className={styles.legend}>
       {race && view.mode === 'race' && view.scope === 'trios' && (
         <>
-          <span className={styles.legendGroup}>TOP 3</span>
+          <span className={styles.legendGroup}>Top 3</span>
           {race.drivers.slice(0, 3).map((d) => (
             <DriverChip key={d.code} driver={d} />
           ))}
-          <span className={styles.legendGroup}>BOTTOM 3</span>
+          <span className={styles.legendGroup}>Bottom 3</span>
           {race.drivers.slice(-3).map((d) => (
             <DriverChip key={d.code} driver={d} />
           ))}
@@ -514,20 +513,19 @@ function Legend({ view, expanded }: { view: RaceTraceView; expanded: boolean }) 
           {teams.map(([name, teamId]) => (
             <span key={name} className={styles.legendItem}>
               <span className={styles.swatchDot} style={{ background: teamColor(teamId) }} />
-              {name.toUpperCase()}
+              {name}
             </span>
           ))}
-          <span className={styles.legendItem}>2ND CAR DASHED</span>
+          <span className={styles.legendItem}>Second car dashed</span>
         </>
       )}
       {isAvg && (
         <>
           <span className={styles.legendItem}>
-            <span className={`${styles.swatchStrip} ${styles.swatchBandTop}`} /> TOP 3 ENVELOPE
+            <span className={`${styles.swatchStrip} ${styles.swatchBandTop}`} /> Top 3 range
           </span>
           <span className={styles.legendItem}>
-            <span className={`${styles.swatchStrip} ${styles.swatchBandBottom}`} /> BOTTOM 3
-            ENVELOPE
+            <span className={`${styles.swatchStrip} ${styles.swatchBandBottom}`} /> Bottom 3 range
           </span>
         </>
       )}
@@ -535,16 +533,16 @@ function Legend({ view, expanded }: { view: RaceTraceView; expanded: boolean }) 
       {!expanded && (
         <>
           <span className={styles.legendItem}>
-            <span className={styles.swatchLine} /> EXCITEMENT
+            <span className={styles.swatchLine} /> Excitement
           </span>
           <span className={styles.legendItem}>
-            <span className={styles.swatchBar} /> OVERTAKES
+            <span className={styles.swatchBar} /> Overtakes
           </span>
         </>
       )}
       {!isAvg && (
         <span className={styles.legendItem}>
-          <span className={styles.swatchPit} /> PIT STOP
+          <span className={styles.swatchPit} /> Pit stop
         </span>
       )}
       <span className={styles.legendDivider} />
@@ -555,16 +553,16 @@ function Legend({ view, expanded }: { view: RaceTraceView; expanded: boolean }) 
       ))}
       {sawRain && (
         <span className={styles.legendItem}>
-          <span className={`${styles.swatchStrip} ${styles.wxDamp}`} /> RAIN
+          <span className={`${styles.swatchStrip} ${styles.wxDamp}`} /> Rain
         </span>
       )}
       {isAvg && (
         <>
           <span className={styles.legendItem}>
-            <span className={`${styles.swatchStrip} ${styles.swatchHeatStatus}`} /> STATUS PROB
+            <span className={`${styles.swatchStrip} ${styles.swatchHeatStatus}`} /> Chance of a flag or safety car
           </span>
           <span className={styles.legendItem}>
-            <span className={`${styles.swatchStrip} ${styles.swatchHeatRain}`} /> RAIN PROB
+            <span className={`${styles.swatchStrip} ${styles.swatchHeatRain}`} /> Chance of rain
           </span>
         </>
       )}
@@ -593,8 +591,13 @@ function Tooltip({
   pos: { x: number; top: number; width: number }
 }) {
   const flipped = pos.x > pos.width * 0.62
+  /** Roughly the widest each layout gets; two columns when every driver is listed. */
+  const tipWidth = view.mode === 'race' && view.scope === 'all' ? 254 : 180
   const style = {
-    left: flipped ? pos.x - 12 : pos.x + 12,
+    // Clamped so it stays inside the chart on a phone, where neither side has room.
+    left: flipped
+      ? `max(${pos.x - 12}px, ${tipWidth}px)`
+      : `min(${pos.x + 12}px, 100% - ${tipWidth}px)`,
     top: pos.top + 6,
     transform: flipped ? 'translateX(-100%)' : undefined,
   }
@@ -602,23 +605,23 @@ function Tooltip({
   if (view.mode === 'average') {
     const a = view.average
     const probs: [string, number][] = [
-      ['SC', a.statusProb.sc[lap - 1]],
-      ['VSC', a.statusProb.vsc[lap - 1]],
-      ['YELLOW', a.statusProb.yellow[lap - 1]],
-      ['RED', a.statusProb.red[lap - 1]],
-      ['RAIN', a.rainProb[lap - 1]],
+      ['Safety car', a.statusProb.sc[lap - 1]],
+      ['Virtual SC', a.statusProb.vsc[lap - 1]],
+      ['Yellow flag', a.statusProb.yellow[lap - 1]],
+      ['Red flag', a.statusProb.red[lap - 1]],
+      ['Rain', a.rainProb[lap - 1]],
     ]
     return (
       <div className={styles.tooltip} style={style}>
         <div className={styles.tipHead}>
-          LAP {lap}/{a.totalLaps} · {a.nRaces}-RACE AVG
+          Lap {lap} of {a.totalLaps}, {a.nRaces}-race average
         </div>
         <div className={styles.tipRow}>
-          <span className={styles.tipCode}>TOP 3</span>
+          <span className={styles.tipCode}>Top 3</span>
           <span className={styles.tipTime}>{formatLapTime(a.top3.mean[lap - 1])}</span>
         </div>
         <div className={styles.tipRow}>
-          <span className={styles.tipCode}>BOT 3</span>
+          <span className={styles.tipCode}>Bottom 3</span>
           <span className={styles.tipTime}>{formatLapTime(a.bottom3.mean[lap - 1])}</span>
         </div>
         <div className={styles.tipRule} />
@@ -630,8 +633,8 @@ function Tooltip({
                 {name} {pctLabel(p)}
               </span>
             ))}
-          <span>EXCITEMENT {Math.round(a.excitement[lap - 1])} AVG</span>
-          <span>OVERTAKES {a.overtakes[lap - 1].toFixed(1)} AVG</span>
+          <span>Excitement {Math.round(a.excitement[lap - 1])}</span>
+          <span>Overtakes {a.overtakes[lap - 1].toFixed(1)}</span>
         </div>
       </div>
     )
@@ -647,15 +650,15 @@ function Tooltip({
         <span className={styles.swatchDot} style={{ background: teamColor(d.teamId) }} />
         <span className={styles.tipCode}>{d.code}</span>
         <span className={styles.tipTime}>{t != null ? formatLapTime(t) : '—'}</span>
-        {d.pitLaps.includes(lap) && <span className={styles.tipPit}>PIT</span>}
+        {d.pitLaps.includes(lap) && <span className={styles.tipPit}>Pit</span>}
       </div>
     )
   }
   return (
     <div className={styles.tooltip} style={style}>
       <div className={styles.tipHead}>
-        LAP {lap}/{race.totalLaps} · {STATUS_NAME[status]}
-        {weather !== 'dry' && ` · ${weather.toUpperCase()}`}
+        Lap {lap} of {race.totalLaps}, {STATUS_NAME[status].toLowerCase()}
+        {weather !== 'dry' && `, ${weather}`}
       </div>
       {view.scope === 'all' ? (
         <div className={styles.tipGridAll}>{race.drivers.map(row)}</div>
@@ -668,8 +671,8 @@ function Tooltip({
       )}
       <div className={styles.tipRule} />
       <div className={styles.tipMeta}>
-        <span>EXCITEMENT {race.excitement[lap - 1]}</span>
-        <span>OVERTAKES {race.overtakes[lap - 1]}</span>
+        <span>Excitement {race.excitement[lap - 1]}</span>
+        <span>Overtakes {race.overtakes[lap - 1]}</span>
       </div>
     </div>
   )

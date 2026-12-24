@@ -5,10 +5,8 @@ import { useMediaQuery } from '../../lib/useMediaQuery'
 import styles from './CollapsiblePanel.module.css'
 
 interface Props {
-  /** Mono code label, e.g. "WEEKEND_SCHEDULE". */
+  /** Panel title, e.g. "Schedule". */
   label: string
-  /** Optional second segment after a dim "//". */
-  sub?: string
   /** Optional right-aligned meta text. */
   meta?: ReactNode
   /** Start expanded even on mobile (default: collapsed). */
@@ -31,7 +29,6 @@ interface Props {
  */
 export function CollapsiblePanel({
   label,
-  sub,
   meta,
   defaultOpen = false,
   frosted,
@@ -46,7 +43,7 @@ export function CollapsiblePanel({
   if (!isMobile) {
     return (
       <Panel frosted={frosted} expandable={expandable} anchor={anchor} className={className}>
-        <PanelHeader label={label} sub={sub} meta={meta} expandable={expandable} />
+        <PanelHeader label={label} meta={meta} expandable={expandable} />
         {children}
       </Panel>
     )
@@ -56,7 +53,7 @@ export function CollapsiblePanel({
     <Panel frosted={frosted} expandable={expandable} anchor={anchor} className={className}>
       <PanelHeader
         label={label}
-        sub={sub}
+       
         meta={meta}
         collapsible
         open={open}

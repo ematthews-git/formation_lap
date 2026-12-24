@@ -72,7 +72,7 @@ export function useCircuitRaceStats(
 }
 
 /** Lap-by-lap traces for the last few races at a circuit, newest first (empty list
- * until the race-traces backfill has run). Powers the RACE_TRACE panel. */
+ * until the race-traces backfill has run). Powers the race trace panel. */
 export function useRaceTraces(circuitId: string | undefined, limit = 5) {
   return useQuery({
     queryKey: ['race-traces', circuitId, limit],

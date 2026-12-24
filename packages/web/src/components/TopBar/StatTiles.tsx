@@ -20,7 +20,7 @@ export interface StatTilesProps {
   raceStats: CircuitRaceStats | null | undefined
   simStats: SimRaceStats | null | undefined
   /** Last season's sim stats, used for chaos when this season's sim hasn't run —
-      the same fallback STRATEGY_ENGINE uses. */
+      the same fallback the strategy panel uses. */
   fallbackStats: SimRaceStats | null | undefined
 }
 
@@ -41,9 +41,9 @@ export function StatTiles({
   const wetShare = dryShare != null ? 1 - dryShare : null
   const rain = raceWeather?.rain_probability ?? (wetShare != null ? wetShare * 100 : null)
   const rainSub = raceWeather
-    ? 'RACE FORECAST'
+    ? 'Race forecast'
     : wetShare != null
-      ? `${Math.round(wetShare * races)} OF LAST ${races} WET`
+      ? `${Math.round(wetShare * races)} of last ${races} wet`
       : undefined
 
   const chaosField = (simStats ?? fallbackStats)?.stats?.race_stats?.chaos
@@ -60,14 +60,14 @@ export function StatTiles({
   return (
     <nav className={styles.tiles} aria-label="Key stats">
       <Tile
-        label="FASTEST LAP"
+        label="Fastest lap"
         value={lapRecord ? formatLapTime(lapRecord.lap_time_seconds) : null}
         sub={lapRecord ? `${lapRecord.family_name} ’${String(lapRecord.year).slice(-2)}` : undefined}
         glyph={<LapGlyph outline={circuit?.track_outline} />}
         anchors={['lap-record', 'trk-profile']}
       />
       <Tile
-        label="CHANCE OF RAIN"
+        label="Chance of rain"
         value={animatedRain != null ? Math.round(animatedRain) : null}
         unit="%"
         sub={rainSub}
@@ -75,22 +75,22 @@ export function StatTiles({
         anchors={[raceWeather ? 'rain-forecast' : 'dry-races', 'met-forecast']}
       />
       <Tile
-        label="CHAOS RATING"
+        label="Chaos rating"
         value={animatedChaos != null ? Math.round(animatedChaos) : null}
         unit="/100"
         sub={
           chaosRank
-            ? `RANK ${chaosRank.rank} OF ${chaosRank.of}${simStats ? '' : ' · LAST YR'}`
+            ? `Rank ${chaosRank.rank} of ${chaosRank.of}${simStats ? '' : ', last yr'}`
             : undefined
         }
         glyph={<ChaosGlyph rating={animatedChaos} />}
         anchors={['chaos-rating', 'strategy-engine']}
       />
       <Tile
-        label="POLE TO WIN"
+        label="Pole to win"
         value={animatedPole != null ? Math.round(animatedPole) : null}
         unit="%"
-        sub={poleRate != null ? `${poleWins} OF LAST ${races}` : undefined}
+        sub={poleRate != null ? `${poleWins} of last ${races}` : undefined}
         glyph={<PoleGlyph wins={poleWins} races={poleRate != null ? races : 0} />}
         anchors={['pole-to-win', 'quali-metrics']}
       />
@@ -125,7 +125,7 @@ function Tile({
         {value ?? '—'}
         {value != null && unit && <span className={styles.unit}>{unit}</span>}
       </span>
-      <span className={styles.sub}>{sub ?? 'NO DATA YET'}</span>
+      <span className={styles.sub}>{sub ?? 'No data yet'}</span>
       {/* An empty drop would read as 0%, so no value means no mark. */}
       {value != null && <span className={styles.glyph}>{glyph}</span>}
     </button>

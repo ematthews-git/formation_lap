@@ -8,7 +8,6 @@ import type {
 import { Panel } from '../common/Panel'
 import { PanelHeader } from '../common/PanelHeader'
 import { EmptyState, ErrorState, LoadingState } from '../common/Status'
-import { prettifyCircuit } from '../../lib/format'
 import { rankToGauge } from '../../lib/engineStats'
 import { useCountUp } from '../../lib/useCountUp'
 import { StintTimeline } from './StintTimeline'
@@ -35,9 +34,9 @@ interface Props {
 }
 
 const COMPOUNDS = [
-  { key: 'hard', name: 'Hard', desc: 'DURABLE', color: 'var(--hard)' },
-  { key: 'medium', name: 'Medium', desc: 'BALANCED', color: 'var(--gold)' },
-  { key: 'soft', name: 'Soft', desc: 'PEAK GRIP', color: 'var(--soft)' },
+  { key: 'hard', name: 'Hard', desc: 'Durable', color: 'var(--hard)' },
+  { key: 'medium', name: 'Medium', desc: 'Balanced', color: 'var(--gold)' },
+  { key: 'soft', name: 'Soft', desc: 'Peak grip', color: 'var(--soft)' },
 ] as const
 
 // The four engine-derived parameters, each a percentile of this circuit among the
@@ -52,18 +51,18 @@ const ENGINE_PARAMS: {
 }[] = [
   // Chaos: rank 1 = most chaotic. Ranked across the season's simulated weekends at read
   // time (see repositories.chaos_rank), the same way flexibility is.
-  { label: 'CHAOS RATING', get: (s) => rankToGauge(s.chaos), anchor: 'chaos-rating' },
+  { label: 'Chaos rating', get: (s) => rankToGauge(s.chaos), anchor: 'chaos-rating' },
   // Overtaking difficulty: rank 1 = hardest to overtake. A static circuit-profile
   // property, so the sim ranks it against all known circuits (see stats._overtake_rank),
   // exactly like tyre degradation.
-  { label: 'OVERTAKING DIFFICULTY', get: (s) => rankToGauge(s.overtaking_difficulty) },
+  { label: 'Overtaking difficulty', get: (s) => rankToGauge(s.overtaking_difficulty) },
   // Strategic flexibility: rank 1 = most flexible. Blends how spread the stop-count
   // distribution and shown-strategy plausibilities are; ranked across the season
   // (see repositories.strategy_flexibility_rank).
-  { label: 'STRATEGY FLEXIBILITY', get: (s) => rankToGauge(s.strategy_flexibility) },
+  { label: 'Strategy flexibility', get: (s) => rankToGauge(s.strategy_flexibility) },
   // Tyre wear: rank 1 = highest deg. Raw severity is a tiny s/lap slope, ranked against
   // all known circuits at sim time (see stats._deg_rank).
-  { label: 'TYRE WEAR', get: (s) => rankToGauge(s.degradation) },
+  { label: 'Tyre wear', get: (s) => rankToGauge(s.degradation) },
 ]
 
 type Source = 'sim' | 'historical'
@@ -121,9 +120,9 @@ export function StrategyEngine({
     ?.training_window as { start_year?: number; end_year?: number } | undefined
   const headerMeta =
     nDryRaces != null
-      ? `${nDryRaces} DRY RACE${nDryRaces === 1 ? '' : 'S'} ON RECORD` +
+      ? `${nDryRaces} dry race${nDryRaces === 1 ? '' : 's'} on record` +
         (training?.start_year != null && training?.end_year != null
-          ? ` · ${training.start_year}-${training.end_year}`
+          ? `, ${training.start_year}–${training.end_year}`
           : '')
       : undefined
 
@@ -175,16 +174,15 @@ export function StrategyEngine({
       <PanelHeader
         accent
         expandable
-        label="STRATEGY_ENGINE"
-        sub={prettifyCircuit(weekend.circuit_id).toUpperCase()}
+        label="Strategy"
         meta={headerMeta}
       />
 
       <div className={styles.topRow}>
         {/* compounds — allocation from the weekend, usage/degradation from race stats */}
         <div className={styles.compounds}>
-          <div className={styles.sectionLabel}>AVAILABLE COMPOUNDS</div>
-          {tyres && <div className={styles.sectionSubLabel}>· LAST 5 USAGE</div>}
+          <div className={styles.sectionLabel}>Available compounds</div>
+          {tyres && <div className={styles.sectionSubLabel}>Usage over the last 5 races</div>}
           <div className={styles.compoundsBody}>
             <div className={styles.compoundList}>
               {COMPOUNDS.map((c) => {
@@ -213,7 +211,7 @@ export function StrategyEngine({
             {tyres && (
               <div className={styles.tyreStats}>
                 <Mini
-                  label="MAX STINT LENGTH"
+                  label="Max stint length"
                   value={
                     animatedMaxStint != null
                       ? `${Math.round(animatedMaxStint)} laps`
@@ -221,7 +219,7 @@ export function StrategyEngine({
                   }
                 />
                 <Mini
-                  label="AVG TYRE AGE AT PIT"
+                  label="Avg tyre age at pit"
                   value={
                     animatedAgeAtPit != null
                       ? `${animatedAgeAtPit.toFixed(1)} laps`
@@ -229,7 +227,7 @@ export function StrategyEngine({
                   }
                 />
                 <Mini
-                  label="AVG STINT DEGRADATION"
+                  label="Avg stint degradation"
                   value={
                     animatedStintDeg != null
                       ? `${animatedStintDeg.toFixed(2)}s`
@@ -243,7 +241,7 @@ export function StrategyEngine({
 
         {/* fresh tyre advantage — from the sim's race-context numbers */}
         <div className={styles.undercut}>
-          <div className={styles.sectionLabel}>FRESH TYRE ADVANTAGE</div>
+          <div className={styles.sectionLabel}>Fresh tyre advantage</div>
           {simStatsLoading ? (
             <LoadingState />
           ) : raceStats ? (
@@ -253,15 +251,15 @@ export function StrategyEngine({
                   {animatedUndercut != null ? animatedUndercut.toFixed(2) : '—'}
                 </span>
                 <span className={styles.bigUnit}>s/lap</span>
-                <span className={styles.bigCaption}>UNDERCUT GAIN</span>
+                <span className={styles.bigCaption}>undercut gain</span>
               </div>
               <div className={styles.miniStats}>
                 <Mini
-                  label="PIT LOSS"
+                  label="Pit loss"
                   value={animatedPitLoss != null ? `${animatedPitLoss.toFixed(1)}s` : '—'}
                 />
                 <Mini
-                  label="SC PIT LOSS"
+                  label="Safety car pit loss"
                   value={
                     animatedScPitLoss != null
                       ? `${animatedScPitLoss.toFixed(1)}s${scEstimated ? '*' : ''}`
@@ -269,7 +267,7 @@ export function StrategyEngine({
                   }
                 />
                 <Mini
-                  label="VSC PIT LOSS"
+                  label="Virtual SC pit loss"
                   value={
                     animatedVscPitLoss != null
                       ? `${animatedVscPitLoss.toFixed(1)}s${vscEstimated ? '*' : ''}`
@@ -279,44 +277,44 @@ export function StrategyEngine({
               </div>
               {(scEstimated || vscEstimated) && (
                 <div className={styles.estimateFootnote}>
-                  *ESTIMATED FROM BASE PIT LOSS
+                  * Estimated from normal pit loss
                 </div>
               )}
             </>
           ) : simStatsError ? (
-            <ErrorState message="couldn't load sim race context" />
+            <ErrorState message="Couldn’t load the simulation" />
           ) : (
-            <EmptyState hint="sim not yet available for this weekend" />
+            <EmptyState hint="Not simulated yet for this weekend" />
           )}
         </div>
 
         {/* incident probabilities — empirical, from circuit race stats */}
         <div className={styles.safetyCar}>
-          <div className={styles.sectionLabel}>INCIDENT PROBABILITY · LAST 5</div>
+          <div className={styles.sectionLabel}>Incident probability, last 5 races</div>
           {circuitRaceStatsLoading ? (
             <LoadingState />
           ) : incidents ? (
             <div className={styles.incidentBody}>
               <div className={styles.incidentList}>
                 <IncidentRow
-                  label="SAFETY CAR"
+                  label="Safety car"
                   prob={incidents.sc_probability}
                   deployments={incidents.avg_sc_deployments}
                 />
                 <IncidentRow
-                  label="VIRTUAL SC"
+                  label="Virtual safety car"
                   prob={incidents.vsc_probability}
                   deployments={incidents.avg_vsc_deployments}
                 />
                 <IncidentRow
-                  label="RED FLAG"
+                  label="Red flag"
                   prob={incidents.red_flag_probability}
                   tone="danger"
                 />
               </div>
               <div className={styles.incidentStats}>
                 <Mini
-                  label="AVG YELLOW FLAG"
+                  label="Avg yellow flag"
                   value={
                     animatedYellowLaps != null
                       ? `${animatedYellowLaps.toFixed(1)} laps`
@@ -324,7 +322,7 @@ export function StrategyEngine({
                   }
                 />
                 <Mini
-                  label="AVG RETIREMENTS"
+                  label="Avg retirements"
                   value={
                     animatedRetirements != null
                       ? animatedRetirements.toFixed(1)
@@ -332,7 +330,7 @@ export function StrategyEngine({
                   }
                 />
                 <Mini
-                  label="AVG LAP 1 DNFS"
+                  label="Avg lap 1 DNFs"
                   value={
                     animatedLap1Dnfs != null ? animatedLap1Dnfs.toFixed(1) : '—'
                   }
@@ -340,9 +338,9 @@ export function StrategyEngine({
               </div>
             </div>
           ) : circuitRaceStatsError ? (
-            <ErrorState message="couldn't load incident stats" />
+            <ErrorState message="Couldn’t load incident stats" />
           ) : (
-            <EmptyState hint="race-stats not yet available" />
+            <EmptyState hint="Race stats not available yet" />
           )}
         </div>
       </div>
@@ -350,13 +348,13 @@ export function StrategyEngine({
       {/* engine-derived parameters — 0–100 ratings from the sim */}
       <div className={styles.engineParams}>
         <div className={styles.engineHeader}>
-          <span className={styles.engineHeaderLabel}>ENGINE-DERIVED PARAMETERS</span>
+          <span className={styles.engineHeaderLabel}>Circuit ratings</span>
           {usingFallback && (
-            <span className={styles.engineNote}>LAST SEASON · {weekend.season - 1}</span>
+            <span className={styles.engineNote}>From {weekend.season - 1}</span>
           )}
         </div>
         {engineLoading ? (
-          <LoadingState label="LOADING PARAMETERS" />
+          <LoadingState label="Loading ratings" />
         ) : (
           <div className={styles.engineGrid}>
             {ENGINE_PARAMS.map((p) => (
@@ -379,37 +377,37 @@ export function StrategyEngine({
             className={`${styles.sourceBtn} ${showSim ? styles.sourceBtnActive : ''}`}
             onClick={() => setSource('sim')}
           >
-            SIMULATED
+            Simulated
           </button>
           <button
             type="button"
             className={`${styles.sourceBtn} ${!showSim ? styles.sourceBtnActive : ''}`}
             onClick={() => setSource('historical')}
           >
-            HISTORICAL
+            Historical
           </button>
         </div>
         <span className={styles.sourceNote}>
           {showSim
             ? phase
-              ? `MONTE-CARLO · ${phase.toUpperCase()}`
-              : 'MONTE-CARLO PROJECTION'
-            : 'MINED FROM LAST DRY RUNNING'}
+              ? `Monte Carlo projection, ${phase === 'postquali' ? 'after' : 'before'} qualifying`
+              : 'Monte Carlo projection'
+            : 'From the last dry running'}
         </span>
       </div>
 
       {/* stint timeline */}
       <div className={styles.stintArea}>
         {selectedLoading ? (
-          <LoadingState label="LOADING STRATEGIES" />
+          <LoadingState label="Loading strategies" />
         ) : selected && selected.length > 0 ? (
           <StintTimeline strategies={selected} />
         ) : selectedError ? (
-          <ErrorState message="couldn't load strategies" />
+          <ErrorState message="Couldn’t load strategies" />
         ) : (
           <EmptyState
-            label="NO STRATEGY DATA"
-            hint="Available on monday of race weekend"
+            label="No strategy data"
+            hint="Available on Monday of race week"
           />
         )}
       </div>

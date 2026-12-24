@@ -2,12 +2,10 @@ import { useEffect, useState } from 'react'
 import type { Session, SessionKind } from '../../api/types'
 import { CollapsiblePanel } from '../common/CollapsiblePanel'
 import { EmptyState, ErrorState, LoadingState } from '../common/Status'
-import { prettifyCircuit } from '../../lib/format'
 import { formatClock, formatDayDate } from '../../lib/circuitTime'
 import styles from './WeekendSchedule.module.css'
 
 interface Props {
-  circuitId: string | undefined
   /** The circuit's IANA zone; undefined until the circuit loads. */
   timezone: string | undefined
   sessions: Session[] | undefined
@@ -41,7 +39,7 @@ function isLive(session: Session, now: number): boolean {
   return now >= start && now < end
 }
 
-export function WeekendSchedule({ circuitId, timezone: tz, sessions, loading, error }: Props) {
+export function WeekendSchedule({ timezone: tz, sessions, loading, error }: Props) {
 
   // Re-tick each minute so the live "NOW" badge appears/clears without a reload.
   const [now, setNow] = useState(() => Date.now())
@@ -52,19 +50,17 @@ export function WeekendSchedule({ circuitId, timezone: tz, sessions, loading, er
 
   return (
     <CollapsiblePanel
-      label="WEEKEND_SCHEDULE"
-      sub={circuitId ? prettifyCircuit(circuitId).toUpperCase() : undefined}
-      meta="CIRCUIT / LOCAL"
+      label="Schedule"
     >
       <div className={styles.headRow}>
-        <span>SESSION</span>
-        <span>DATE</span>
-        <span>CIRCUIT</span>
-        <span>LOCAL</span>
+        <span>Session</span>
+        <span>Date</span>
+        <span>At circuit</span>
+        <span>Your time</span>
       </div>
 
       {loading && !sessions ? (
-        <LoadingState label="LOADING SCHEDULE" />
+        <LoadingState label="Loading schedule" />
       ) : sessions && sessions.length > 0 ? (
         sessions.map((s) => {
           const t = tone(s.kind)
@@ -78,7 +74,7 @@ export function WeekendSchedule({ circuitId, timezone: tz, sessions, loading, er
                 {live && (
                   <span className={styles.now}>
                     <span className={styles.nowDot} />
-                    NOW
+                    Now
                   </span>
                 )}
                 {finishers.length > 0 && (
@@ -100,9 +96,9 @@ export function WeekendSchedule({ circuitId, timezone: tz, sessions, loading, er
           )
         })
       ) : error ? (
-        <ErrorState message="couldn't load the schedule" />
+        <ErrorState message="Couldn’t load the schedule" />
       ) : (
-        <EmptyState label="NO SCHEDULE" />
+        <EmptyState label="No schedule yet" />
       )}
     </CollapsiblePanel>
   )

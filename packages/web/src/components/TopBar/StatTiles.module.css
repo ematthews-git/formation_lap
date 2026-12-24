@@ -1,7 +1,7 @@
+/* One strip split by hairlines. Only the hovered stat gets a surface. */
 .tiles {
   display: grid;
   grid-template-columns: repeat(4, 172px);
-  gap: 10px;
 }
 
 .tile {
@@ -13,36 +13,33 @@
     'sub   glyph';
   align-items: center;
   column-gap: 8px;
-  padding: 7px 11px;
+  padding: 6px 16px;
   text-align: left;
   color: inherit;
-  background: var(--panel-tile);
-  border: 1px solid var(--border);
-  border-radius: 8px;
+  background: none;
+  border: 0 solid var(--border-strong);
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.15s ease;
+}
+
+.tile + .tile {
+  border-left-width: 1px;
 }
 
 .tile:hover {
-  background: var(--panel-tile-hover);
-  border-color: var(--border-hover);
-}
-
-.tile:active {
   background: var(--panel-tile);
 }
 
 .tile:focus-visible {
   outline: 2px solid var(--text-bright);
-  outline-offset: 2px;
+  outline-offset: -2px;
 }
 
 .label {
   grid-area: label;
-  font-family: var(--font-mono);
-  font-size: 10px;
+  font-family: var(--font-sans);
+  font-size: 12px;
   line-height: 1;
-  letter-spacing: 0.1em;
   color: var(--text-muted);
   white-space: nowrap;
 }
@@ -65,7 +62,7 @@
 
 .value {
   grid-area: value;
-  margin-top: 5px;
+  margin-top: 6px;
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 25px;
@@ -86,12 +83,10 @@
 
 .sub {
   grid-area: sub;
-  margin-top: 5px;
-  font-family: var(--font-mono);
-  font-size: 9.5px;
+  margin-top: 6px;
+  font-family: var(--font-sans);
+  font-size: 11px;
   line-height: 1;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   color: var(--text-faint);
   white-space: nowrap;
 }
@@ -102,7 +97,7 @@
   justify-self: end;
 }
 
-/* Second row of the header: the tiles share the full width. */
+/* Second row of the header: the stats share the full width. */
 @media (max-width: 1240px) {
   .tiles {
     grid-template-columns: repeat(4, 1fr);
@@ -112,6 +107,17 @@
 @media (max-width: 750px) {
   .tiles {
     grid-template-columns: 1fr 1fr;
-    gap: 8px;
+  }
+
+  .tile {
+    padding: 9px 12px;
+  }
+
+  .tile:nth-child(3) {
+    border-left-width: 0;
+  }
+
+  .tile:nth-child(n + 3) {
+    border-top-width: 1px;
   }
 }

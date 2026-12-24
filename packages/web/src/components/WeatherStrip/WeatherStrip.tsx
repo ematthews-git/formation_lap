@@ -23,9 +23,8 @@ export function WeatherStrip({ weather, weatherLoading, weatherError, raceStats 
 
   return (
     <CollapsiblePanel
-      label="MET_FORECAST"
-      sub="RACE_WINDOW"
-      meta={race ? race.condition.toUpperCase() : undefined}
+      label="Weather"
+      meta={race ? race.condition : undefined}
       frosted
       expandable
       anchor="met-forecast"
@@ -33,7 +32,7 @@ export function WeatherStrip({ weather, weatherLoading, weatherError, raceStats 
     >
       {weatherLoading && !hasAny ? (
         <div className={styles.fill}>
-          <LoadingState label="LOADING FORECAST" />
+          <LoadingState label="Loading forecast" />
         </div>
       ) : hasAny ? (
         <Forecast race={race} sessions={weather} climate={climate} />
@@ -44,7 +43,7 @@ export function WeatherStrip({ weather, weatherLoading, weatherError, raceStats 
       ) : (
         <div className={styles.fill}>
           <EmptyState
-            label="FORECAST PENDING"
+            label="Forecast pending"
             hint="Forecast is available when Grand Prix is 10 days away"
           />
         </div>
@@ -80,15 +79,15 @@ function Forecast({
   return (
     <>
       <div className={styles.stats}>
-        <Stat label="HIGH / LOW" value={highLow} />
-        <Stat label="AIR / TRACK · AVG" value={airTrack} left />
+        <Stat label="High / low" value={highLow} />
+        <Stat label="Avg air / track" value={airTrack} left />
         <Stat
-          label="WIND"
+          label="Wind"
           value={race ? Math.round(race.wind_speed_kph) : '—'}
           unit={race ? 'km/h' : undefined}
         />
         <Stat
-          label="DRY RACE · AVG"
+          label="Dry races"
           value={dryShare != null ? Math.round(dryShare * 100) : '—'}
           unit={dryShare != null ? '%' : undefined}
           left
@@ -97,7 +96,7 @@ function Forecast({
       </div>
 
       <div className={styles.chart} data-jump="rain-forecast">
-        <div className={styles.chartLabel}>RAIN PROBABILITY · BY SESSION</div>
+        <div className={styles.chartLabel}>Chance of rain by session</div>
         {hasSessions ? (
           <div className={styles.bars}>
             {sessions!.map((s) => (
@@ -112,7 +111,7 @@ function Forecast({
             ))}
           </div>
         ) : (
-          <div className={styles.chartPending}>AWAITING FORECAST · &lt;10 DAYS OUT</div>
+          <div className={styles.chartPending}>Forecast arrives 10 days before the race</div>
         )}
       </div>
     </>

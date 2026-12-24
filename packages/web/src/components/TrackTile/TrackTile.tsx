@@ -35,13 +35,13 @@ export function TrackTile({ heading, circuit, lapRecord, open, onToggle }: Props
             <circle cx={startX} cy={startY} className={styles.start} />
           </svg>
         ) : (
-          circuit && <EmptyState label="NEW CIRCUIT" hint="No track outline yet" />
+          circuit && <EmptyState label="New circuit" hint="No track outline yet" />
         )}
       </div>
 
       <div className={styles.heading} aria-hidden={!open}>
         {heading}
-        {circuit && <span className={styles.length}>{circuit.track_length_km.toFixed(3)} KM</span>}
+        {circuit && <span className={styles.length}>{circuit.track_length_km.toFixed(3)} km</span>}
       </div>
 
       <div className={styles.details} aria-hidden={!open}>
@@ -50,7 +50,7 @@ export function TrackTile({ heading, circuit, lapRecord, open, onToggle }: Props
         </div>
         {/* Reserved for the detailed track data, which has no source yet. */}
         <div className={styles.reserved}>
-          <EmptyState label="TRACK DATA" hint="Not available yet" />
+          <EmptyState label="Track data" hint="Not available yet" />
         </div>
       </div>
 

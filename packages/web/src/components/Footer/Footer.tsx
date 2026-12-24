@@ -22,7 +22,7 @@ export function Footer() {
           <div className={styles.brand}>
             <span className={styles.brandDot} />
             <span className={styles.brandName}>FORMATION_LAP</span>
-            <span className={styles.brandTag}>// STRATEGY_BRIEFING</span>
+            <span className={styles.brandTag}>Strategy briefing</span>
           </div>
           <a
             className={styles.link}
@@ -31,7 +31,7 @@ export function Footer() {
             rel="noreferrer"
           >
             <GitHubIcon />
-            SOURCE
+            Source
           </a>
         </div>
 
@@ -68,7 +68,7 @@ export function Footer() {
 
         <div className={styles.legal}>
           <span>© {year} Ethan Matthews</span>
-          <span className={styles.rendered}>BRIEFING RENDERED {updated}</span>
+          <span className={styles.rendered}>Page loaded {updated}</span>
         </div>
       </div>
     </footer>

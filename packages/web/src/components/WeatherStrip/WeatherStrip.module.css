@@ -32,9 +32,8 @@
 }
 
 .cellLabel {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.12em;
+  font-family: var(--font-sans);
+  font-size: 12px;
   color: var(--text-fainter);
   margin-bottom: 6px;
 }
@@ -66,9 +65,8 @@
 }
 
 .chartLabel {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.12em;
+  font-family: var(--font-sans);
+  font-size: 12px;
   color: var(--text-fainter);
   margin-bottom: 11px;
 }
@@ -92,7 +90,7 @@
 
 .barPct {
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 11px;
   color: var(--text-faint);
 }
 
@@ -102,15 +100,14 @@
 }
 
 .barName {
-  font-family: var(--font-mono);
-  font-size: 9px;
+  font-family: var(--font-sans);
+  font-size: 11px;
   color: var(--text-ghost);
 }
 
 .chartPending {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.1em;
+  font-family: var(--font-sans);
+  font-size: 12px;
   color: var(--text-ghost);
   padding: 18px 0;
 }

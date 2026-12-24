@@ -24,9 +24,8 @@
 }
 
 .btn {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.12em;
+  font-family: var(--font-sans);
+  font-size: 12px;
   color: var(--text-faint);
   background: transparent;
   border: none;
@@ -55,9 +54,8 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.12em;
+  font-family: var(--font-sans);
+  font-size: 12px;
   color: var(--text-faint);
   background: transparent;
   border: 1px solid var(--border-soft);
@@ -117,16 +115,15 @@
 }
 
 .laneLabel {
-  font-family: var(--font-mono);
-  font-size: 8px;
-  letter-spacing: 0.14em;
+  font-family: var(--font-sans);
+  font-size: 11px;
   fill: var(--text-ghost);
 }
 
 .tickEnd,
 .tickMid {
   font-family: var(--font-mono);
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 0.06em;
   fill: var(--text-ghost);
 }
@@ -183,10 +180,9 @@
 }
 
 .endLabel {
-  font-family: var(--font-mono);
-  font-size: 9px;
+  font-family: var(--font-sans);
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.04em;
 }
 
 /* ---- excitement lane ---- */
@@ -212,8 +208,8 @@
 }
 
 .barLabel {
-  font-family: var(--font-mono);
-  font-size: 8px;
+  font-family: var(--font-sans);
+  font-size: 11px;
   fill: var(--text-faint);
   text-anchor: middle;
 }
@@ -248,19 +244,17 @@
 }
 
 .stripLabel {
-  font-family: var(--font-mono);
-  font-size: 7px;
+  font-family: var(--font-sans);
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.1em;
   fill: var(--bg);
   text-anchor: middle;
 }
 
 /* Small identifying label left of each strip ("STATUS", "RAIN %"). */
 .stripSideLabel {
-  font-family: var(--font-mono);
-  font-size: 7px;
-  letter-spacing: 0.1em;
+  font-family: var(--font-sans);
+  font-size: 11px;
   fill: var(--text-ghost);
   text-anchor: end;
 }
@@ -295,12 +289,11 @@
   border: 1px solid var(--border-strong);
   padding: 8px 10px;
   min-width: 132px;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
 }
 
 .tipHead {
-  font-size: 9px;
-  letter-spacing: 0.1em;
+  font-size: 12px;
   color: var(--text-dim);
   margin-bottom: 6px;
   white-space: nowrap;
@@ -310,24 +303,25 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--text);
   line-height: 1.7;
 }
 
 .tipCode {
   color: var(--text-dim);
-  width: 30px;
+  min-width: 32px;
+  white-space: nowrap;
 }
 
 .tipTime {
+  font-family: var(--font-mono);
   color: var(--text-num);
   margin-left: auto;
 }
 
 .tipPit {
-  font-size: 8px;
-  letter-spacing: 0.08em;
+  font-size: 11px;
   color: var(--gold);
   border: 1px solid var(--gold-dim);
   padding: 0 3px;
@@ -349,8 +343,7 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
-  font-size: 9px;
-  letter-spacing: 0.08em;
+  font-size: 12px;
   color: var(--text-faint);
 }
 
@@ -366,9 +359,8 @@
 }
 
 .legendGroup {
-  font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 0.16em;
+  font-family: var(--font-sans);
+  font-size: 11px;
   color: var(--text-fainter);
 }
 
@@ -376,9 +368,8 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 0.1em;
+  font-family: var(--font-sans);
+  font-size: 11px;
   color: var(--text-faint);
 }
 
@@ -466,9 +457,8 @@
 }
 
 .footnote {
-  font-family: var(--font-mono);
-  font-size: 8px;
-  letter-spacing: 0.1em;
+  font-family: var(--font-sans);
+  font-size: 11px;
   color: var(--text-ghost);
   margin-top: 8px;
 }

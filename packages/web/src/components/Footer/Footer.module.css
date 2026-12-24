@@ -47,9 +47,8 @@
 }
 
 .brandTag {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.14em;
+  font-family: var(--font-sans);
+  font-size: 12px;
   color: var(--text-ghost);
   padding-left: 11px;
   border-left: 1px solid var(--border-strong);
@@ -59,9 +58,8 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.13em;
+  font-family: var(--font-sans);
+  font-size: 12px;
   color: var(--text-faint);
   text-decoration: none;
   transition: color 0.12s ease;
@@ -75,7 +73,7 @@
   margin: 0;
   max-width: 78ch;
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.65;
   color: var(--text-ghost);
   border-top: 1px solid var(--border-hair);
@@ -87,7 +85,7 @@
   margin: 0;
   max-width: 78ch;
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.65;
   color: var(--text-ghost);
 }
@@ -110,14 +108,13 @@
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  color: var(--text-rule);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  color: var(--text-ghost);
 }
 
 .rendered {
-  color: var(--text-rule);
+  color: var(--text-ghost);
 }
 
 @media (max-width: 750px) {
@@ -132,10 +129,10 @@
 
   .disclaimer,
   .credits {
-    font-size: 10.5px;
+    font-size: 12px;
   }
 
   .legal {
-    font-size: 9px;
+    font-size: 11px;
   }
 }
