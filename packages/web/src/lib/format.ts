@@ -28,6 +28,13 @@ export function formatRaceDate(iso: string): string {
   return `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`
 }
 
+/** Seconds → "M:SS.mmm" lap time. */
+export function formatLapTime(seconds: number): string {
+  const m = Math.floor(seconds / 60)
+  const s = (seconds % 60).toFixed(3).padStart(6, '0')
+  return `${m}:${s}`
+}
+
 /** Seconds → "H:MM:SS" (race durations are always over an hour). */
 export function formatDuration(seconds: number): string {
   const total = Math.round(seconds)

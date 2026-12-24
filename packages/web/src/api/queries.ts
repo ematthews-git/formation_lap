@@ -200,14 +200,3 @@ export function weekendByRound(
 ): RaceWeekend | undefined {
   return weekends?.find((w) => w.round_number === round)
 }
-
-/** The next `count` race weekends after the upcoming one, in calendar order. */
-export function lookaheadWeekends(
-  weekends: RaceWeekend[] | undefined,
-  count = 3,
-): RaceWeekend[] {
-  if (!weekends || weekends.length === 0) return []
-  const sorted = sortByRound(weekends)
-  const start = upcomingIndex(sorted) + 1
-  return sorted.slice(start, start + count)
-}

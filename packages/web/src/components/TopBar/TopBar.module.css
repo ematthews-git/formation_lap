@@ -4,24 +4,38 @@
   border-bottom: 1px solid var(--border-header);
 }
 
+/* Equal side columns keep the tiles centred on the page, whatever the widths of
+   the logo and the clock. */
 .inner {
   max-width: var(--maxw);
   margin: 0 auto;
-  padding: 10px var(--gutter);
-  display: flex;
-  justify-content: space-between;
+  padding: 14px var(--gutter);
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+  grid-template-areas: 'brand stats clock';
   align-items: center;
+  gap: 14px 24px;
 }
 
 .brand {
+  grid-area: brand;
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 13px;
+}
+
+.stats {
+  grid-area: stats;
+}
+
+.clock {
+  grid-area: clock;
+  justify-self: end;
 }
 
 .brandDot {
-  width: 7px;
-  height: 7px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
   background: var(--accent);
   display: inline-block;
@@ -30,124 +44,64 @@
 
 .brandName {
   font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.3em;
+  font-size: 15px;
+  letter-spacing: 0.26em;
   color: var(--text);
   font-weight: 600;
 }
 
-.brandTag {
+.race {
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.14em;
-  color: var(--text-ghost);
-  padding-left: 11px;
-  border-left: 1px solid var(--border-strong);
-}
-
-.lookahead {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding-left: 11px;
-  border-left: 1px solid var(--border-strong);
-  flex-wrap: wrap;
-}
-
-.lookaheadItem {
-  background: none;
-  padding: 2px 0;
-  cursor: pointer;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  line-height: 1;
-  letter-spacing: 0.1em;
+  font-size: 12px;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--text-faint);
-  /* Transparent top + bottom borders keep the text centred when the active
-     underline turns red (a bottom-only border would nudge the text up). */
-  border: 1px solid transparent;
-  border-left: none;
-  border-right: none;
-  transition: color 0.12s ease, border-color 0.12s ease;
-}
-
-.lookaheadItem:hover {
-  color: var(--text);
-  border-bottom-color: var(--text-rule);
-}
-
-.lookaheadActive,
-.lookaheadActive:hover {
-  color: var(--text-bright);
-  border-bottom-color: var(--accent);
-}
-
-.statusRight {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.13em;
-  color: var(--text-faint);
-}
-
-.feedLive {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  color: #8a9e8c;
-}
-
-.feedDot {
-  width: 6px;
-  height: 6px;
-  background: var(--live);
-  display: inline-block;
-  animation: flpulse 1.8s ease-in-out infinite;
-}
-
-.divider {
-  color: #4a4744;
-}
-
-.metPending {
-  color: var(--text-fainter);
-}
-
-.metLive {
-  display: flex;
-  align-items: center;
-  gap: 8px;
   color: var(--text-muted);
+  padding-left: 13px;
+  border-left: 1px solid var(--border-strong);
+  white-space: nowrap;
+}
+
+/* The race drops under the logo so the tiles and clock keep to one row. */
+@media (max-width: 1400px) {
+  .brand {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 7px 12px;
+  }
+
+  .race {
+    grid-column: 2;
+    padding-left: 0;
+    border-left: none;
+  }
+}
+
+/* Too narrow for one row even so: the tiles move below, across the full width. */
+@media (max-width: 1240px) {
+  .inner {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'brand clock'
+      'stats stats';
+  }
 }
 
 @media (max-width: 750px) {
   .inner {
-    padding: 10px 12px;
+    padding: 12px;
+    gap: 12px;
   }
 
-  /* Brand wraps: name + tag stay inline on line 1 (as on desktop), and the
-     lookahead selectors get a full row of their own beneath them. */
   .brand {
-    flex-wrap: wrap;
-    column-gap: 11px;
-    row-gap: 7px;
+    gap: 5px 9px;
   }
 
-  .lookahead {
-    flex-basis: 100%;
-    padding-left: 0;
-    border-left: none;
+  .brandName {
+    font-size: 13px;
+    letter-spacing: 0.16em;
   }
 
-  .lookahead {
-    gap: 9px 16px;
-  }
-
-  /* No room for the live/weather feeds on a phone — drop them entirely. */
-  .statusRight {
-    display: none;
+  .race {
+    font-size: 11px;
   }
 }

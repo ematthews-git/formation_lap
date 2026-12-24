@@ -1,9 +1,7 @@
-import { useState } from 'react'
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/react'
 import {
   DEFAULT_SEASON,
-  lookaheadWeekends,
   pickFeaturedWeekend,
   useCalendarGridAverages,
   useCircuit,
@@ -43,26 +41,16 @@ import { SectionBoundary } from './components/common/SectionBoundary'
 import styles from './App.module.css'
 
 const SEASON = DEFAULT_SEASON
+const ROUND_OVERRIDE = roundOverrideFromUrl()
 
 export default function App() {
-  // A round the user has clicked into via the lookahead; null = the upcoming race.
-  const [selectedRound, setSelectedRound] = useState<number | undefined>(
-    roundOverrideFromUrl(),
-  )
-
   const weekends = useRaceWeekends(SEASON)
   const upcoming = pickFeaturedWeekend(weekends.data)
-  const lookahead = lookaheadWeekends(weekends.data, 3)
-  // The upcoming race plus the next few, in calendar order — each is a selector button.
-  const raceOptions = upcoming ? [upcoming, ...lookahead] : lookahead
+  // The upcoming race, unless the URL asks for another round (?round=N).
   const featured =
-    selectedRound != null
-      ? (weekendByRound(weekends.data, selectedRound) ?? upcoming)
+    ROUND_OVERRIDE != null
+      ? (weekendByRound(weekends.data, ROUND_OVERRIDE) ?? upcoming)
       : upcoming
-
-  const onSelectRound = (round: number) =>
-    // Click the active lookahead race again to return to the upcoming one.
-    setSelectedRound((cur) => (cur === round ? undefined : round))
 
   const circuit = useCircuit(featured?.circuit_id)
   const lapRecord = useLapRecord(featured?.circuit_id)
@@ -125,10 +113,14 @@ export default function App() {
   return (
     <div className={styles.page}>
       <TopBar
+        weekend={featured}
+        raceStart={raceStart}
+        circuit={circuit.data}
+        lapRecord={lapRecord.data}
         raceWeather={raceSession(weather.data)}
-        races={raceOptions}
-        activeRound={featured.round_number}
-        onSelectRound={onSelectRound}
+        raceStats={circuitRaceStats.data}
+        simStats={simStats.data}
+        fallbackStats={simStatsLastSeason.data}
       />
 
       <div className={styles.stage}>

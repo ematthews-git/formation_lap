@@ -1,0 +1,110 @@
+.lap,
+.rain,
+.chaos,
+.pole {
+  display: block;
+  height: 30px;
+  overflow: visible;
+}
+
+/* ---- fastest lap ---- */
+.track,
+.trackLap {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.track {
+  stroke: var(--text-faint);
+  stroke-width: 13;
+  transition: stroke 0.15s ease;
+}
+
+.trackLap {
+  stroke: var(--accent);
+  stroke-width: 17;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+
+.trackStart {
+  fill: var(--accent);
+}
+
+/* ---- chance of rain ---- */
+.rainLevel {
+  fill: var(--rain);
+  transform-origin: 50% 100%;
+  transform-box: fill-box;
+}
+
+.rainEdge {
+  fill: none;
+  stroke: var(--rain);
+  stroke-width: 1.6;
+}
+
+/* ---- chaos rating ---- */
+.trace {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+}
+
+/* ---- pole to win ---- */
+.slot {
+  fill: none;
+  stroke: var(--text-rule);
+  stroke-width: 1.2;
+}
+
+.slotWon {
+  fill: var(--text-bright);
+}
+
+/* The replay lives on hover/focus only: a load-time animation on the same
+   element would run again each time the pointer leaves. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(button:hover, button:focus-visible) .trackLap {
+    opacity: 1;
+    animation: drawLine 1.3s cubic-bezier(0.45, 0, 0.3, 1) forwards;
+  }
+
+  :is(button:hover, button:focus-visible) .rainLevel {
+    animation: fillUp 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  :is(button:hover, button:focus-visible) .trace {
+    animation: drawLine 0.9s ease-out;
+  }
+
+  :is(button:hover, button:focus-visible) .slotWon {
+    animation: lightSlot 0.25s ease-out backwards;
+  }
+}
+
+@keyframes drawLine {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fillUp {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes lightSlot {
+  from {
+    fill: var(--border-strong);
+  }
+}

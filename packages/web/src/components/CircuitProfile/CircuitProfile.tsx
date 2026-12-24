@@ -3,15 +3,9 @@ import { Panel } from '../common/Panel'
 import { PanelHeader } from '../common/PanelHeader'
 import { StatCell } from '../common/StatCell'
 import { EmptyState, ErrorState, LoadingState } from '../common/Status'
-import { prettifyCircuit } from '../../lib/format'
+import { formatLapTime, prettifyCircuit } from '../../lib/format'
 import { pathStartPoint } from '../../lib/trackPath'
 import styles from './CircuitProfile.module.css'
-
-function formatLapTime(seconds: number): string {
-  const m = Math.floor(seconds / 60)
-  const s = (seconds % 60).toFixed(3).padStart(6, '0')
-  return `${m}:${s}`
-}
 
 interface Props {
   circuit: Circuit | undefined
@@ -48,7 +42,7 @@ export function CircuitProfile({
       : null
 
   return (
-    <Panel frosted expandable className={styles.panel}>
+    <Panel frosted expandable anchor="trk-profile" className={styles.panel}>
       <PanelHeader
         expandable
         label="TRK_PROFILE"
@@ -118,7 +112,7 @@ export function CircuitProfile({
                   size="md"
                 />
               </div>
-              <div className={styles.lapRecord}>
+              <div className={styles.lapRecord} data-jump="lap-record">
                 <div className={styles.lapRecordLabel}>LAP RECORD</div>
                 {lapRecordLoading ? (
                   <LoadingState />

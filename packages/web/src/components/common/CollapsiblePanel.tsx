@@ -17,6 +17,8 @@ interface Props {
   frosted?: boolean
   /** Rounded, hover-highlighted panel with an expand icon (desktop only; mobile keeps the chevron). */
   expandable?: boolean
+  /** `data-jump` name for the panel (see lib/jumpTo). */
+  anchor?: string
   className?: string
   children: ReactNode
 }
@@ -34,6 +36,7 @@ export function CollapsiblePanel({
   defaultOpen = false,
   frosted,
   expandable,
+  anchor,
   className,
   children,
 }: Props) {
@@ -42,7 +45,7 @@ export function CollapsiblePanel({
 
   if (!isMobile) {
     return (
-      <Panel frosted={frosted} expandable={expandable} className={className}>
+      <Panel frosted={frosted} expandable={expandable} anchor={anchor} className={className}>
         <PanelHeader label={label} sub={sub} meta={meta} expandable={expandable} />
         {children}
       </Panel>
@@ -50,7 +53,7 @@ export function CollapsiblePanel({
   }
 
   return (
-    <Panel frosted={frosted} expandable={expandable} className={className}>
+    <Panel frosted={frosted} expandable={expandable} anchor={anchor} className={className}>
       <PanelHeader
         label={label}
         sub={sub}
@@ -59,7 +62,7 @@ export function CollapsiblePanel({
         open={open}
         onToggle={() => setOpen((o) => !o)}
       />
-      <div className={`${styles.region} ${open ? styles.open : ''}`}>
+      <div className={`${styles.region} ${open ? styles.open : ''}`} data-collapsed={!open}>
         <div className={styles.regionInner}>
           <div className={styles.scroll}>{children}</div>
         </div>

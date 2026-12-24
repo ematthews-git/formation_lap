@@ -13,18 +13,21 @@ interface PanelProps {
    * `<PanelHeader expandable>` for the expand icon.
    */
   expandable?: boolean
+  /** `data-jump` name the header tiles can scroll to (see lib/jumpTo). */
+  anchor?: string
   className?: string
   style?: CSSProperties
 }
 
 /** Bordered dark surface — the base card used across every briefing section. */
-export function Panel({ children, strong, frosted, expandable, className, style }: PanelProps) {
+export function Panel({ children, strong, frosted, expandable, anchor, className, style }: PanelProps) {
   return (
     <div
       className={`${styles.panel} ${strong ? styles.strong : ''} ${
         frosted ? styles.frosted : ''
       } ${expandable ? styles.expandable : ''} ${className ?? ''}`}
       style={style}
+      data-jump={anchor}
     >
       {children}
     </div>

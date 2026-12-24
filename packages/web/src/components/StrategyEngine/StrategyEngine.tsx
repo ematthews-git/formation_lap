@@ -9,6 +9,7 @@ import { Panel } from '../common/Panel'
 import { PanelHeader } from '../common/PanelHeader'
 import { EmptyState, ErrorState, LoadingState } from '../common/Status'
 import { prettifyCircuit } from '../../lib/format'
+import { rankToGauge } from '../../lib/engineStats'
 import { useCountUp } from '../../lib/useCountUp'
 import { StintTimeline } from './StintTimeline'
 import styles from './StrategyEngine.module.css'
@@ -39,19 +40,6 @@ const COMPOUNDS = [
   { key: 'soft', name: 'Soft', desc: 'PEAK GRIP', color: 'var(--soft)' },
 ] as const
 
-const asNum = (v: unknown): number | null => (typeof v === 'number' ? v : null)
-
-// Map a calendar `rank`/`of` pair (rank 1 = the highest-ranked circuit) onto the 0–100
-// gauge, where rank 1 → 100. `field` is the nested race_stats object holding the pair
-// (e.g. degradation, strategy_flexibility). Returns null when the pair is missing.
-const rankToGauge = (field: unknown): number | null => {
-  const obj = field as Record<string, unknown> | undefined
-  const rank = asNum(obj?.rank)
-  const of = asNum(obj?.of)
-  if (rank == null || of == null || of <= 0) return null
-  return (100 * (of - rank + 1)) / of
-}
-
 // The four engine-derived parameters, each a percentile of this circuit among the
 // calendar (rank 1 → 100) rather than an absolute figure — the API precomputes the
 // rank/of pair and we map it onto the 0–100 gauge. `get` reads it out of the sim's
@@ -59,10 +47,12 @@ const rankToGauge = (field: unknown): number | null => {
 const ENGINE_PARAMS: {
   label: string
   get: (s: Record<string, unknown>) => number | null
+  /** `data-jump` name (see lib/jumpTo). */
+  anchor?: string
 }[] = [
   // Chaos: rank 1 = most chaotic. Ranked across the season's simulated weekends at read
   // time (see repositories.chaos_rank), the same way flexibility is.
-  { label: 'CHAOS RATING', get: (s) => rankToGauge(s.chaos) },
+  { label: 'CHAOS RATING', get: (s) => rankToGauge(s.chaos), anchor: 'chaos-rating' },
   // Overtaking difficulty: rank 1 = hardest to overtake. A static circuit-profile
   // property, so the sim ranks it against all known circuits (see stats._overtake_rank),
   // exactly like tyre degradation.
@@ -181,7 +171,7 @@ export function StrategyEngine({
   }
 
   return (
-    <Panel strong expandable>
+    <Panel strong expandable anchor="strategy-engine">
       <PanelHeader
         accent
         expandable
@@ -374,6 +364,7 @@ export function StrategyEngine({
                 key={p.label}
                 label={p.label}
                 value={engineStats ? p.get(engineStats) : null}
+                anchor={p.anchor}
               />
             ))}
           </div>
@@ -484,12 +475,20 @@ function IncidentRow({
   )
 }
 
-function Gauge({ label, value }: { label: string; value: number | null }) {
+function Gauge({
+  label,
+  value,
+  anchor,
+}: {
+  label: string
+  value: number | null
+  anchor?: string
+}) {
   const targetPct = value != null ? Math.max(0, Math.min(100, value)) : null
   const pct = useCountUp(targetPct)
   const has = pct != null
   return (
-    <div className={styles.gauge}>
+    <div className={styles.gauge} data-jump={anchor}>
       <div className={styles.gaugeLabel}>{label}</div>
       <div className={styles.gaugeValueRow}>
         <span className={`${styles.gaugeValue} ${has ? '' : styles.gaugeValueEmpty}`}>

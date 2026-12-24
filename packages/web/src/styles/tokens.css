@@ -11,6 +11,9 @@
   --panel: #0a0a0b;
   --panel-raised: #111113;
   --panel-header: #0e0e10;
+  /* Solid tiles sitting on the header band. */
+  --panel-tile: #18181b;
+  --panel-tile-hover: #1f1f23;
   --panel-header-accent: #111113;
 
   /* ---- Borders ---- */
@@ -42,7 +45,7 @@
   --soft: #f2414e; /* soft compound */
   --hard: #ededef; /* hard compound */
   --rain: #3f95f0; /* rain probability blue */
-  --live: #3cc47a; /* "FEED_LIVE" green */
+  --live: #3cc47a; /* loading dots, green-flag laps */
 
   /* ---- Compound stint fills (timeline bars) ---- */
   --stint-soft-bg: #241013;

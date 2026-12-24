@@ -1,4 +1,13 @@
 /**
+ * Lights out: the Race session's real start time (UTC) once the sessions feed
+ * resolves; until then, approximated at 13:00 UTC on race day so the clocks aren't
+ * blank while sessions load.
+ */
+export function raceTarget(raceDate: string | undefined, raceStart: string | undefined) {
+  return raceStart ?? (raceDate ? `${raceDate}T13:00:00Z` : undefined)
+}
+
+/**
  * Format an instant (ISO string or epoch ms) as "HH:MM TZ" — 24-hour, with a
  * short timezone name. `tz` picks the zone (IANA name); omit it for the
  * browser's local zone. Returns "--:--" for missing/invalid input.

@@ -1,0 +1,133 @@
+import type { ReactNode } from 'react'
+import type {
+  Circuit,
+  CircuitRaceStats,
+  LapRecord,
+  SimRaceStats,
+  WeatherForecast,
+} from '../../api/types'
+import { calendarRank, rankToGauge } from '../../lib/engineStats'
+import { formatLapTime } from '../../lib/format'
+import { jumpTo } from '../../lib/jumpTo'
+import { useCountUp } from '../../lib/useCountUp'
+import { ChaosGlyph, LapGlyph, PoleGlyph, RainGlyph } from './TileGlyphs'
+import styles from './StatTiles.module.css'
+
+export interface StatTilesProps {
+  circuit: Circuit | undefined
+  lapRecord: LapRecord | null | undefined
+  raceWeather: WeatherForecast | undefined
+  raceStats: CircuitRaceStats | null | undefined
+  simStats: SimRaceStats | null | undefined
+  /** Last season's sim stats, used for chaos when this season's sim hasn't run —
+      the same fallback STRATEGY_ENGINE uses. */
+  fallbackStats: SimRaceStats | null | undefined
+}
+
+/** The weekend's headline numbers. Each tile jumps to the cell it was read from. */
+export function StatTiles({
+  circuit,
+  lapRecord,
+  raceWeather,
+  raceStats,
+  simStats,
+  fallbackStats,
+}: StatTilesProps) {
+  const races = raceStats?.stats?.meta?.n_races ?? 0
+
+  // Rain: the race-day forecast once it's published (≤10 days out). Before that, how
+  // often recent races here saw rain, and the sub-line says which one is showing.
+  const dryShare = raceStats?.stats?.weather?.dry_race_share
+  const wetShare = dryShare != null ? 1 - dryShare : null
+  const rain = raceWeather?.rain_probability ?? (wetShare != null ? wetShare * 100 : null)
+  const rainSub = raceWeather
+    ? 'RACE FORECAST'
+    : wetShare != null
+      ? `${Math.round(wetShare * races)} OF LAST ${races} WET`
+      : undefined
+
+  const chaosField = (simStats ?? fallbackStats)?.stats?.race_stats?.chaos
+  const chaos = rankToGauge(chaosField)
+  const chaosRank = calendarRank(chaosField)
+
+  const poleRate = raceStats?.stats?.grid?.pole_to_win_rate
+  const poleWins = poleRate != null ? Math.round(poleRate * races) : 0
+
+  const animatedRain = useCountUp(rain)
+  const animatedChaos = useCountUp(chaos)
+  const animatedPole = useCountUp(poleRate != null ? poleRate * 100 : null)
+
+  return (
+    <nav className={styles.tiles} aria-label="Key stats">
+      <Tile
+        label="FASTEST LAP"
+        value={lapRecord ? formatLapTime(lapRecord.lap_time_seconds) : null}
+        sub={lapRecord ? `${lapRecord.family_name} ’${String(lapRecord.year).slice(-2)}` : undefined}
+        glyph={<LapGlyph outline={circuit?.track_outline} />}
+        anchors={['lap-record', 'trk-profile']}
+      />
+      <Tile
+        label="CHANCE OF RAIN"
+        value={animatedRain != null ? Math.round(animatedRain) : null}
+        unit="%"
+        sub={rainSub}
+        glyph={<RainGlyph pct={animatedRain} />}
+        anchors={[raceWeather ? 'rain-forecast' : 'dry-races', 'met-forecast']}
+      />
+      <Tile
+        label="CHAOS RATING"
+        value={animatedChaos != null ? Math.round(animatedChaos) : null}
+        unit="/100"
+        sub={
+          chaosRank
+            ? `RANK ${chaosRank.rank} OF ${chaosRank.of}${simStats ? '' : ' · LAST YR'}`
+            : undefined
+        }
+        glyph={<ChaosGlyph rating={animatedChaos} />}
+        anchors={['chaos-rating', 'strategy-engine']}
+      />
+      <Tile
+        label="POLE TO WIN"
+        value={animatedPole != null ? Math.round(animatedPole) : null}
+        unit="%"
+        sub={poleRate != null ? `${poleWins} OF LAST ${races}` : undefined}
+        glyph={<PoleGlyph wins={poleWins} races={poleRate != null ? races : 0} />}
+        anchors={['pole-to-win', 'quali-metrics']}
+      />
+    </nav>
+  )
+}
+
+function Tile({
+  label,
+  value,
+  unit,
+  sub,
+  glyph,
+  anchors,
+}: {
+  label: string
+  /** null = nothing on file for this weekend. */
+  value: string | number | null
+  unit?: string
+  sub?: string
+  glyph: ReactNode
+  /** `data-jump` targets: the source cell, then its panel. */
+  anchors: [cell: string, panel: string]
+}) {
+  return (
+    <button type="button" className={styles.tile} onClick={() => jumpTo(...anchors)}>
+      <span className={styles.label}>{label}</span>
+      <svg className={styles.arrow} viewBox="0 0 10 10" aria-hidden="true">
+        <path d="M5 1v7.5M1.8 5.4 5 8.6l3.2-3.2" />
+      </svg>
+      <span className={`${styles.value} ${value == null ? styles.valueEmpty : ''}`}>
+        {value ?? '—'}
+        {value != null && unit && <span className={styles.unit}>{unit}</span>}
+      </span>
+      <span className={styles.sub}>{sub ?? 'NO DATA YET'}</span>
+      {/* An empty drop would read as 0%, so no value means no mark. */}
+      {value != null && <span className={styles.glyph}>{glyph}</span>}
+    </button>
+  )
+}

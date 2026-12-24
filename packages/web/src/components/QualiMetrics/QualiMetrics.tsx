@@ -17,7 +17,7 @@ interface Props {
   calendarAverages: Record<string, number> | undefined
 }
 
-type Metric = { label: string; value: string }
+type Metric = { label: string; value: string; anchor?: string }
 
 const pct = (v: number | null | undefined): string =>
   v != null ? `${Math.round(v * 100)}%` : '—'
@@ -35,7 +35,7 @@ export function QualiMetrics({
 
   // Wins from progressively-worse grid slots — the header carries the "WIN" subject.
   const winMetrics: Metric[] = [
-    { label: 'POLE → WIN', value: pct(grid?.pole_to_win_rate) },
+    { label: 'POLE → WIN', value: pct(grid?.pole_to_win_rate), anchor: 'pole-to-win' },
     { label: 'OUTSIDE TOP 3', value: pct(grid?.win_outside_top3_quali_rate) },
     { label: 'OUTSIDE TOP 5', value: pct(grid?.winner_outside_top5_rate) },
   ]
@@ -45,7 +45,7 @@ export function QualiMetrics({
   ]
 
   return (
-    <Panel className={styles.panel}>
+    <Panel anchor="quali-metrics" className={styles.panel}>
       <PanelHeader
         accent
         label="QUALI_METRICS"
@@ -111,7 +111,7 @@ function MetricGroup({
       <div className={styles.groupLabel}>{label}</div>
       <div className={`${styles.groupGrid} ${cols === 3 ? styles.cols3 : styles.cols2}`}>
         {metrics.map((m) => (
-          <StatCell key={m.label} label={m.label} value={m.value} size="md" />
+          <StatCell key={m.label} label={m.label} value={m.value} size="md" anchor={m.anchor} />
         ))}
       </div>
     </div>

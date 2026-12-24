@@ -1,0 +1,117 @@
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 172px);
+  gap: 10px;
+}
+
+.tile {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    'label arrow'
+    'value glyph'
+    'sub   glyph';
+  align-items: center;
+  column-gap: 8px;
+  padding: 10px 12px;
+  text-align: left;
+  color: inherit;
+  background: var(--panel-tile);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.tile:hover {
+  background: var(--panel-tile-hover);
+  border-color: var(--border-hover);
+}
+
+.tile:active {
+  background: var(--panel-tile);
+}
+
+.tile:focus-visible {
+  outline: 2px solid var(--text-bright);
+  outline-offset: 2px;
+}
+
+.label {
+  grid-area: label;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.arrow {
+  grid-area: arrow;
+  justify-self: end;
+  width: 9px;
+  height: 9px;
+  fill: none;
+  stroke: var(--text-rule);
+  stroke-width: 1.4;
+  transition: stroke 0.15s ease;
+}
+
+.tile:hover .arrow,
+.tile:focus-visible .arrow {
+  stroke: var(--text-bright);
+}
+
+.value {
+  grid-area: value;
+  margin-top: 7px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 0.85;
+  color: var(--text-num);
+  white-space: nowrap;
+}
+
+.valueEmpty {
+  color: var(--text-ghost);
+}
+
+.unit {
+  margin-left: 2px;
+  font-size: 15px;
+  color: var(--text-faint);
+}
+
+.sub {
+  grid-area: sub;
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+
+.glyph {
+  grid-area: glyph;
+  align-self: end;
+  justify-self: end;
+}
+
+/* Second row of the header: the tiles share the full width. */
+@media (max-width: 1240px) {
+  .tiles {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 750px) {
+  .tiles {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+}

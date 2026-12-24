@@ -2,15 +2,15 @@ import type { Circuit, RaceWeekend } from '../../api/types'
 import { formatRaceDate, prettifyCircuit } from '../../lib/format'
 import { resolveHero } from '../../lib/hero'
 import { FALLBACK_TRACK_PATH } from '../../lib/trackPath'
-import { Countdown, LightsOut } from './Countdown'
+import { LightsOut } from './LightsOut'
 import styles from './Header.module.css'
 
 interface HeaderProps {
   weekend: RaceWeekend
   circuit: Circuit | undefined
   totalRounds: number
-  /** Race session start time (UTC ISO) from the sessions feed; the countdown
-      falls back to 13:00 UTC on race day until it resolves. */
+  /** Race session start time (UTC ISO) from the sessions feed; the lights-out
+      times fall back to 13:00 UTC on race day until it resolves. */
   raceStart: string | undefined
 }
 
@@ -36,12 +36,7 @@ export function Header({ weekend, circuit, totalRounds, raceStart }: HeaderProps
           {weekend.is_sprint && <span className={styles.sprint}>SPRINT</span>}
         </div>
 
-        {/* title + countdown: share a baseline on desktop (grid areas), but the
-            countdown reflows to just under the round line on mobile. */}
         <h1 className={styles.title}>{weekend.event_name}</h1>
-        <div className={styles.clockSlot}>
-          <Countdown raceDate={weekend.race_date} raceStart={raceStart} />
-        </div>
 
         {/* circuit meta + lights-out times */}
         <div className={styles.metaLine}>
@@ -64,7 +59,6 @@ export function Header({ weekend, circuit, totalRounds, raceStart }: HeaderProps
             raceDate={weekend.race_date}
             raceStart={raceStart}
             timezone={circuit?.timezone}
-            light={light}
           />
         </div>
       </div>

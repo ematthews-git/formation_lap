@@ -28,6 +28,7 @@ export function WeatherStrip({ weather, weatherLoading, weatherError, raceStats 
       meta={race ? race.condition.toUpperCase() : undefined}
       frosted
       expandable
+      anchor="met-forecast"
       className={styles.panel}
     >
       {weatherLoading && !hasAny ? (
@@ -91,10 +92,11 @@ function Forecast({
           value={dryShare != null ? Math.round(dryShare * 100) : '—'}
           unit={dryShare != null ? '%' : undefined}
           left
+          anchor="dry-races"
         />
       </div>
 
-      <div className={styles.chart}>
+      <div className={styles.chart} data-jump="rain-forecast">
         <div className={styles.chartLabel}>RAIN PROBABILITY · BY SESSION</div>
         {hasSessions ? (
           <div className={styles.bars}>
@@ -123,15 +125,18 @@ function Stat({
   unit,
   color,
   left,
+  anchor,
 }: {
   label: string
   value: ReactNode
   unit?: string
   color?: string
   left?: boolean
+  /** `data-jump` name (see lib/jumpTo). */
+  anchor?: string
 }) {
   return (
-    <div className={`${styles.cell} ${left ? styles.cellLeft : ''}`}>
+    <div className={`${styles.cell} ${left ? styles.cellLeft : ''}`} data-jump={anchor}>
       <div className={styles.cellLabel}>{label}</div>
       <div className={styles.cellValue} style={color ? { color } : undefined}>
         {value}
