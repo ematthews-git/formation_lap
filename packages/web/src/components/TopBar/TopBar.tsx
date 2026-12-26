@@ -1,11 +1,11 @@
 import type { RaceResult, RaceWeekend } from '../../api/types'
 import { prettifyCircuit } from '../../lib/format'
 import { Countdown } from './Countdown'
+import { HeaderStrip, type HeaderStripProps } from './HeaderStrip'
 import { NoticeSlot } from './NoticeSlot'
-import { StatTiles, type StatTilesProps } from './StatTiles'
 import styles from './TopBar.module.css'
 
-interface TopBarProps extends StatTilesProps {
+interface TopBarProps extends HeaderStripProps {
   weekend: RaceWeekend
   /** Race session start time (UTC ISO) from the sessions feed; the countdown
       falls back to 13:00 UTC on race day until it resolves. */
@@ -14,9 +14,9 @@ interface TopBarProps extends StatTilesProps {
   winner: RaceResult | undefined
 }
 
-/** Full-bleed header band above the hero photo: logo + race, key stats, and the
- * countdown (or the winner once the race is run). */
-export function TopBar({ weekend, raceStart, winner, ...stats }: TopBarProps) {
+/** Full-bleed header band above the hero photo: logo + race, key stats or weather,
+ * and the countdown (or the winner once the race is run). */
+export function TopBar({ weekend, raceStart, winner, ...strip }: TopBarProps) {
   return (
     <div className={styles.topBar}>
       <div className={styles.inner}>
@@ -27,7 +27,7 @@ export function TopBar({ weekend, raceStart, winner, ...stats }: TopBarProps) {
         </div>
         <div className={styles.stats}>
           <NoticeSlot>
-            <StatTiles {...stats} />
+            <HeaderStrip {...strip} />
           </NoticeSlot>
         </div>
         <div className={styles.clock}>

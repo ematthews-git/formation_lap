@@ -45,6 +45,7 @@
   --soft: #f2414e; /* soft compound */
   --hard: #ededef; /* hard compound */
   --rain: #3f95f0; /* rain probability blue */
+  --fastest: #bf7bff; /* fastest lap, the timing-screen purple */
   --live: #3cc47a; /* loading dots, green-flag laps */
 
   /* ---- Compound stint fills (timeline bars) ---- */

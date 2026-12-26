@@ -3,8 +3,8 @@ import { useMediaQuery } from '../../lib/useMediaQuery'
 import styles from './HeroBackdrop.module.css'
 
 /**
- * Hero photo shown bleeding from the top-left, behind the header and the
- * circuit/weather row. The frosted-glass panels blur it through backdrop-filter.
+ * Hero photo shown bleeding from the top-left, behind the race title and the top of
+ * the page. The track tile's frosted glass blurs it through backdrop-filter.
  *
  * The photo tracks the featured race weekend — see `lib/hero.ts` for the
  * circuit_id → photo map.

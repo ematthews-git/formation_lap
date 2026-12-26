@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { useNotice } from '../../lib/notice'
 import styles from './NoticeSlot.module.css'
 
-/** Holds the header's stat tiles and slides them up out of the way while there's a
+/** Holds the header's stats and weather and slides them up out of the way while there's a
  * message to show (see lib/notice). */
 export function NoticeSlot({ children }: { children: ReactNode }) {
   const { text, visible } = useNotice()

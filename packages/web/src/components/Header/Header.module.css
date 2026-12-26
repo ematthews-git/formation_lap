@@ -2,13 +2,12 @@
   position: relative;
   /* Over the panels below, so .dim can cover them. */
   z-index: 2;
-  /* Transparent — the header sits over the hero photo with no frosted glass;
-     only the circuit/weather panels below are frosted. */
+  /* The hero photo shows through; only the track tile is frosted. */
   background: transparent;
 }
 
 /* The title and the track tile share one grid cell: closed, the tile takes the right
-   of the row, matching the weather column below (.splitWide in App.module.css);
+   of the row, matching the narrow column below (.splitWide in App.module.css);
    opening, it sweeps left over the title as the title fades. */
 .inner {
   --tile-w0: calc((100% - var(--gap)) / 2.85);

@@ -22,9 +22,12 @@ export interface StatTilesProps {
   /** Last season's sim stats, used for chaos when this season's sim hasn't run —
       the same fallback the strategy panel uses. */
   fallbackStats: SimRaceStats | null | undefined
+  /** Swaps the strip to its weather view. */
+  onShowWeather: () => void
 }
 
-/** The weekend's headline numbers. Each tile jumps to the cell it was read from. */
+/** The weekend's headline numbers. Each tile leads to where its number came from: a
+ * place on the page, or the strip's own weather view. */
 export function StatTiles({
   circuit,
   lapRecord,
@@ -32,6 +35,7 @@ export function StatTiles({
   raceStats,
   simStats,
   fallbackStats,
+  onShowWeather,
 }: StatTilesProps) {
   const races = raceStats?.stats?.meta?.n_races ?? 0
 
@@ -64,7 +68,7 @@ export function StatTiles({
         value={lapRecord ? formatLapTime(lapRecord.lap_time_seconds) : null}
         sub={lapRecord ? `${lapRecord.family_name} ’${String(lapRecord.year).slice(-2)}` : undefined}
         glyph={<LapGlyph outline={circuit?.track_outline} />}
-        anchors={['lap-record', 'trk-profile']}
+        onSelect={() => jumpTo('lap-record')}
       />
       <Tile
         label="Chance of rain"
@@ -72,7 +76,7 @@ export function StatTiles({
         unit="%"
         sub={rainSub}
         glyph={<RainGlyph pct={animatedRain} />}
-        anchors={[raceWeather ? 'rain-forecast' : 'dry-races', 'met-forecast']}
+        onSelect={onShowWeather}
       />
       <Tile
         label="Chaos rating"
@@ -84,7 +88,7 @@ export function StatTiles({
             : undefined
         }
         glyph={<ChaosGlyph rating={animatedChaos} />}
-        anchors={['chaos-rating', 'strategy-engine']}
+        onSelect={() => jumpTo('chaos-rating', 'strategy-engine')}
       />
       <Tile
         label="Pole to win"
@@ -92,7 +96,7 @@ export function StatTiles({
         unit="%"
         sub={poleRate != null ? `${poleWins} of last ${races}` : undefined}
         glyph={<PoleGlyph wins={poleWins} races={poleRate != null ? races : 0} />}
-        anchors={['pole-to-win', 'quali-metrics']}
+        onSelect={() => jumpTo('pole-to-win', 'quali-metrics')}
       />
     </nav>
   )
@@ -104,7 +108,7 @@ function Tile({
   unit,
   sub,
   glyph,
-  anchors,
+  onSelect,
 }: {
   label: string
   /** null = nothing on file for this weekend. */
@@ -112,11 +116,10 @@ function Tile({
   unit?: string
   sub?: string
   glyph: ReactNode
-  /** `data-jump` targets: the source cell, then its panel. */
-  anchors: [cell: string, panel: string]
+  onSelect: () => void
 }) {
   return (
-    <button type="button" className={styles.tile} onClick={() => jumpTo(...anchors)}>
+    <button type="button" className={styles.tile} onClick={onSelect}>
       <span className={styles.label}>{label}</span>
       <svg className={styles.arrow} viewBox="0 0 10 10" aria-hidden="true">
         <path d="M5 1v7.5M1.8 5.4 5 8.6l3.2-3.2" />

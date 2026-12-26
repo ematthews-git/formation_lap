@@ -1,0 +1,132 @@
+/* Type and spacing follow the stat tiles (StatTiles.module.css), which this view
+   shares the header with. */
+.weather {
+  display: grid;
+  grid-template-columns: auto auto auto 1fr;
+}
+
+.reading,
+.rain {
+  padding: 6px 16px;
+}
+
+.reading + .reading,
+.rain {
+  border-left: 1px solid var(--border-strong);
+}
+
+.label {
+  font-size: 12px;
+  line-height: 1;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.value {
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 25px;
+  line-height: 0.8;
+  color: var(--text-num);
+  white-space: nowrap;
+}
+
+.valueEmpty {
+  color: var(--text-ghost);
+}
+
+.unit {
+  margin-left: 4px;
+  font-size: 14px;
+  color: var(--text-faint);
+}
+
+.sub {
+  margin-top: 6px;
+  font-size: 11px;
+  line-height: 1;
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+
+/* ---- chance of rain, session by session ---- */
+.sessions {
+  display: flex;
+  gap: 12px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sessions li {
+  flex: 1;
+  color: var(--text-dim);
+}
+
+.session {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.session abbr {
+  text-decoration: none;
+}
+
+.chance {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 19px;
+  line-height: 0.8;
+}
+
+/* The race is the one that decides strategy. */
+.sessions .race {
+  color: var(--text-bright);
+}
+
+.race abbr {
+  font-weight: 600;
+}
+
+/* Full width = 100%, so a bar's length is the chance itself. */
+.meter {
+  display: block;
+  height: 4px;
+  margin-top: 8px;
+  background: var(--border-strong);
+}
+
+.meter > span {
+  display: block;
+  height: 100%;
+  background: var(--rain);
+}
+
+.pending {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.2;
+  color: var(--text-faint);
+}
+
+@media (max-width: 750px) {
+  .weather {
+    grid-template-columns: auto auto auto;
+  }
+
+  .reading,
+  .rain {
+    padding: 9px 12px;
+  }
+
+  .rain {
+    grid-column: 1 / -1;
+    border-left: none;
+    border-top: 1px solid var(--border-strong);
+  }
+}

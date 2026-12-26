@@ -11,8 +11,6 @@ interface Props {
   meta?: ReactNode
   /** Start expanded even on mobile (default: collapsed). */
   defaultOpen?: boolean
-  /** Frosted-glass surface — for panels layered over the hero photo. */
-  frosted?: boolean
   /** Rounded, hover-highlighted panel with an expand icon (desktop only; mobile keeps the chevron). */
   expandable?: boolean
   /** `data-jump` name for the panel (see lib/jumpTo). */
@@ -31,7 +29,6 @@ export function CollapsiblePanel({
   label,
   meta,
   defaultOpen = false,
-  frosted,
   expandable,
   anchor,
   className,
@@ -42,7 +39,7 @@ export function CollapsiblePanel({
 
   if (!isMobile) {
     return (
-      <Panel frosted={frosted} expandable={expandable} anchor={anchor} className={className}>
+      <Panel expandable={expandable} anchor={anchor} className={className}>
         <PanelHeader label={label} meta={meta} expandable={expandable} />
         {children}
       </Panel>
@@ -50,7 +47,7 @@ export function CollapsiblePanel({
   }
 
   return (
-    <Panel frosted={frosted} expandable={expandable} anchor={anchor} className={className}>
+    <Panel expandable={expandable} anchor={anchor} className={className}>
       <PanelHeader
         label={label}
        

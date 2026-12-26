@@ -13,6 +13,9 @@
   pointer-events: none;
   -webkit-mask-image: linear-gradient(to right, #000 0%, #000 62%, transparent 99%),
     linear-gradient(to bottom, #000 0%, #000 90%, transparent 100%);
+  /* Repeating, a fractional width shows the gradient's start again as a hairline. */
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
   -webkit-mask-composite: source-in;
   mask-image: linear-gradient(to right, #000 0%, #000 62%, transparent 99%),
     linear-gradient(to bottom, #000 0%, #000 90%, transparent 100%);

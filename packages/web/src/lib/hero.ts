@@ -1,5 +1,5 @@
 /**
- * Hero photo shown behind the header + circuit/weather row, keyed by circuit_id.
+ * Hero photo shown behind the race title and top of the page, keyed by circuit_id.
  *
  * ── To add a photo for a circuit ──
  *   Drop `<name>.webp` in `packages/web/public/`, and add a

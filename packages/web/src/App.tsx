@@ -21,12 +21,9 @@ import {
   weekendByRound,
 } from './api/queries'
 import { roundOverrideFromUrl } from './lib/format'
-import { raceSession } from './lib/weather'
 import { HeroBackdrop } from './components/HeroBackdrop/HeroBackdrop'
 import { TopBar } from './components/TopBar/TopBar'
 import { Header } from './components/Header/Header'
-import { CircuitProfile } from './components/CircuitProfile/CircuitProfile'
-import { WeatherStrip } from './components/WeatherStrip/WeatherStrip'
 import { StrategyEngine } from './components/StrategyEngine/StrategyEngine'
 import { RaceTrace } from './components/RaceTrace/RaceTrace'
 import { QualiMetrics } from './components/QualiMetrics/QualiMetrics'
@@ -121,7 +118,9 @@ export default function App() {
         raceStart={raceStart}
         circuit={circuit.data}
         lapRecord={lapRecord.data}
-        raceWeather={raceSession(weather.data)}
+        weather={weather.data}
+        weatherLoading={weather.isLoading}
+        weatherError={weather.isError}
         raceStats={circuitRaceStats.data}
         simStats={simStats.data}
         fallbackStats={simStatsLastSeason.data}
@@ -139,27 +138,6 @@ export default function App() {
         />
 
         <main className={styles.main}>
-        <section className={`${styles.splitWide} ${styles.profileRow}`}>
-          <SectionBoundary label="Track">
-            <CircuitProfile
-              circuit={circuit.data}
-              circuitLoading={circuit.isLoading}
-              circuitError={circuit.isError}
-              lapRecord={lapRecord.data}
-              lapRecordLoading={lapRecord.isLoading}
-              raceStats={circuitRaceStats.data}
-            />
-          </SectionBoundary>
-          <SectionBoundary label="Weather">
-            <WeatherStrip
-              weather={weather.data}
-              weatherLoading={weather.isLoading}
-              weatherError={weather.isError}
-              raceStats={circuitRaceStats.data}
-            />
-          </SectionBoundary>
-        </section>
-
         <SectionBoundary label="Strategy">
           <StrategyEngine
             weekend={featured}

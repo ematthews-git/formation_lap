@@ -17,7 +17,7 @@ function set(next: Notice) {
 }
 
 /**
- * Show a short message in the header, in place of the stat tiles, for `duration` ms. A
+ * Show a short message in the header, in place of the stats and weather, for `duration` ms. A
  * new message replaces the current one. Returns a function that clears this message
  * early, for when it stops being relevant; it does nothing once another has replaced it.
  */

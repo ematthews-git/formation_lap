@@ -7,15 +7,6 @@
   border-color: var(--border-strong);
 }
 
-.frosted {
-  position: relative;
-  overflow: hidden;
-  border-color: var(--glass-border);
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-}
-
 /* Rounded, with overflow clipped so header/cell backgrounds follow the corners.
    On hover the edge brightens and the header's expand icon lights up (via the
    inherited --expand-icon). */

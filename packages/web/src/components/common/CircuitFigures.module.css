@@ -1,71 +1,43 @@
-/* Sized by the space it's given, since it sits both under the title and in the
-   opened track tile. */
-.wrap {
-  container-type: inline-size;
-}
-
 .figures {
   display: flex;
-}
-
-.figure + .figure {
-  margin-left: 26px;
-  padding-left: 26px;
-  border-left: 1px solid rgba(255, 255, 255, 0.28);
+  gap: 40px;
 }
 
 .label {
-  font-size: 13px;
-  line-height: 1;
-  color: var(--text);
-  white-space: nowrap;
-}
-
-.value {
   display: flex;
-  align-items: baseline;
   gap: 10px;
-  margin-top: 12px;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 40px;
-  line-height: 0.8;
+  font-size: 14px;
+  line-height: 1;
+  font-weight: 600;
   color: var(--text-bright);
   white-space: nowrap;
 }
 
-.driver {
-  font-family: var(--font-sans);
+.holder {
   font-weight: 400;
-  font-size: 13px;
-  color: var(--text);
 }
 
-@container (max-width: 640px) {
-  .figure + .figure {
-    margin-left: 18px;
-    padding-left: 18px;
+.value {
+  margin-top: 12px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 62px;
+  line-height: 0.78;
+  letter-spacing: -0.005em;
+  color: var(--text-bright);
+  white-space: nowrap;
+}
+
+.fastest .value {
+  color: var(--fastest);
+}
+
+@media (max-width: 750px) {
+  .figures {
+    gap: 28px;
   }
 
   .value {
-    font-size: 34px;
-  }
-}
-
-/* Lap time on its own row, the three counts beneath. */
-@container (max-width: 520px) {
-  .figures {
-    flex-wrap: wrap;
-    row-gap: 18px;
-  }
-
-  .figure:first-child {
-    flex: 0 0 100%;
-  }
-
-  .figure:nth-child(2) {
-    margin-left: 0;
-    padding-left: 0;
-    border-left: none;
+    font-size: 54px;
   }
 }
